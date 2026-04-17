@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIO 2 Virtual Lab: Earthworm Dissection | General Biology 2</title>
+<meta name="description" content="Interactive virtual dissection lab for General Biology 2 — earthworm Lumbricus terrestris anatomy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --bg2: #edecea;
+  --bg3: #e4e3de;
+  --card: #ffffff;
+  --border: #d0cec8;
+  --border2: #b8b5ae;
+  --accent: #1a6b3c;
+  --accent-lt: #e8f5ee;
+  --accent2: #1355a0;
+  --accent2-lt: #e6eef9;
+  --accent3: #8a5a00;
+  --accent3-lt: #fef3dc;
+  --danger: #b91c1c;
+  --danger-lt: #fef2f2;
+  --warn: #9a3e00;
+  --warn-lt: #fff7ed;
+  --text: #1a1918;
+  --text2: #3d3b38;
+  --muted: #6b6860;
+  --dim: #9c9890;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.09);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh;}
+a{color:var(--accent2);}
+
+.skip-link{position:absolute;top:-100px;left:1rem;background:var(--accent);color:#fff;padding:8px 16px;border-radius:var(--radius);font-weight:500;z-index:9999;transition:top .2s;}
+.skip-link:focus{top:1rem;}
+
+.lab-header{background:#fff;border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;box-shadow:var(--shadow);}
+.lab-logo{width:48px;height:48px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lab-logo svg{width:26px;height:26px;}
+.lab-title{flex:1;}
+.lab-title h1{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--accent);letter-spacing:-0.01em;}
+.lab-title p{font-size:0.82rem;color:var(--muted);margin-top:2px;}
+.lab-meta{display:flex;gap:.6rem;flex-wrap:wrap;}
+.badge{font-size:.7rem;font-family:var(--mono);padding:3px 9px;border-radius:20px;border:1px solid;letter-spacing:.04em;text-transform:uppercase;}
+.badge-green{color:var(--accent);border-color:var(--accent);background:var(--accent-lt);}
+.badge-blue{color:var(--accent2);border-color:var(--accent2);background:var(--accent2-lt);}
+.badge-amber{color:var(--accent3);border-color:var(--accent3);background:var(--accent3-lt);}
+
+.progress-bar-wrap{background:#fff;border-bottom:1px solid var(--border);padding:.65rem 2rem;display:flex;align-items:center;gap:1rem;}
+.progress-label{font-size:.78rem;color:var(--muted);white-space:nowrap;}
+.progress-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .5s ease;}
+.progress-score{font-family:var(--mono);font-size:.8rem;color:var(--accent);white-space:nowrap;font-weight:500;}
+
+.section-nav{display:flex;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.section-nav::-webkit-scrollbar{display:none;}
+.nav-step{padding:.7rem 1.1rem;font-size:.8rem;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;cursor:default;display:flex;align-items:center;gap:.35rem;transition:color .2s;}
+.nav-step.active{color:var(--accent);border-bottom-color:var(--accent);}
+.nav-step.done{color:var(--dim);}
+.nav-step .step-num{width:17px;height:17px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-family:var(--mono);flex-shrink:0;}
+.nav-step.active .step-num{background:var(--accent);color:#fff;}
+.nav-step.done .step-num{background:var(--dim);color:#fff;}
+
+.lab-main{display:flex;min-height:calc(100vh - 190px);}
+.lab-sidebar{width:270px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);padding:1.25rem;display:flex;flex-direction:column;gap:1.1rem;}
+.lab-content{flex:1;padding:2rem;max-width:920px;margin:0 auto;width:100%;}
+@media(max-width:768px){.lab-main{flex-direction:column;}.lab-sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border);}.lab-content{padding:1.25rem;}}
+
+.sidebar-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;}
+.sidebar-card h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--mono);margin-bottom:.65rem;}
+.glossary-term{padding:.35rem 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.glossary-term:last-child{border-bottom:none;}
+.glossary-term strong{color:var(--accent2);font-weight:500;display:block;}
+.glossary-term span{color:var(--muted);}
+.safety-item{display:flex;gap:.45rem;font-size:.78rem;color:var(--muted);padding:.22rem 0;align-items:flex-start;}
+.safety-item::before{content:"◆";color:var(--accent3);font-size:.55rem;margin-top:4px;flex-shrink:0;}
+
+.section-panel{display:none;}
+.section-panel.active{display:block;}
+
+.section-intro{margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);}
+.section-intro h2{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--text);margin-bottom:.45rem;line-height:1.3;}
+.section-intro .objective{background:var(--accent2-lt);border-left:3px solid var(--accent2);padding:.65rem .9rem;border-radius:0 var(--radius) var(--radius) 0;font-size:.86rem;color:var(--text2);margin-top:.9rem;}
+.section-intro .objective strong{color:var(--accent2);}
+
+.knowledge-check{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;margin-bottom:1.35rem;box-shadow:var(--shadow);}
+.knowledge-check h3{font-size:.78rem;font-family:var(--mono);color:var(--accent3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.85rem;}
+.kc-question{font-size:.95rem;color:var(--text);margin-bottom:.9rem;line-height:1.55;}
+.kc-options{display:flex;flex-direction:column;gap:.45rem;}
+.kc-option{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .95rem;cursor:pointer;font-size:.86rem;color:var(--text2);text-align:left;transition:border-color .15s,background .15s;}
+.kc-option:hover:not([disabled]){border-color:var(--accent2);background:var(--accent2-lt);}
+.kc-option.correct{border-color:var(--accent);background:var(--accent-lt);color:var(--accent);}
+.kc-option.wrong{border-color:var(--danger);background:var(--danger-lt);color:var(--danger);animation:shake .4s ease;}
+.kc-option:focus{outline:2px solid var(--accent2);outline-offset:2px;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(3px);}}
+.kc-feedback{margin-top:.65rem;padding:.6rem .9rem;border-radius:var(--radius);font-size:.83rem;display:none;}
+.kc-feedback.show{display:block;}
+.kc-feedback.ok{background:var(--accent-lt);color:var(--accent);border:1px solid #b6ddc6;}
+.kc-feedback.bad{background:var(--danger-lt);color:var(--danger);border:1px solid #fca5a5;}
+
+.dissection-stage{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem;box-shadow:var(--shadow-md);}
+.stage-toolbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.stage-toolbar .stlabel{font-size:.73rem;font-family:var(--mono);color:var(--muted);margin-right:auto;}
+.tool-btn{padding:3px 11px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:.76rem;cursor:pointer;transition:all .15s;}
+.tool-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+.tool-btn.selected{border-color:var(--accent);background:var(--accent-lt);color:var(--accent);}
+.tool-btn:focus{outline:2px solid var(--accent2);outline-offset:2px;}
+
+.worm-canvas-wrap{position:relative;width:100%;background:#f0ede4;min-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--border);}
+.worm-canvas-wrap svg{width:100%;max-width:880px;height:auto;display:block;}
+
+.hotspot{cursor:pointer;}
+.hotspot:focus{outline:2px dashed var(--accent2);outline-offset:3px;border-radius:3px;}
+
+.info-panel{background:var(--bg2);padding:.9rem 1.1rem;min-height:78px;display:flex;gap:.9rem;align-items:flex-start;}
+.info-icon{width:34px;height:34px;border-radius:8px;background:var(--accent-lt);border:1px solid #b6ddc6;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+.info-text h4{font-size:.86rem;color:var(--accent);font-weight:500;margin-bottom:.2rem;}
+.info-text p{font-size:.8rem;color:var(--muted);line-height:1.5;}
+.info-hint{font-size:.75rem;color:var(--dim);margin-top:.2rem;}
+
+.label-task{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;margin-bottom:1.5rem;box-shadow:var(--shadow);}
+.label-task h3{font-size:.78rem;font-family:var(--mono);color:var(--accent3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.9rem;}
+.drag-bank{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem;min-height:42px;padding:.45rem;background:var(--bg2);border-radius:var(--radius);border:1px dashed var(--border2);}
+.drag-chip{padding:4px 13px;border-radius:18px;background:#fff;border:1px solid var(--accent2);color:var(--accent2);font-size:.78rem;cursor:grab;user-select:none;transition:all .15s;}
+.drag-chip:active{cursor:grabbing;opacity:.7;transform:scale(.96);}
+.drag-chip.placed{opacity:.3;pointer-events:none;}
+.drag-chip:focus{outline:2px solid var(--accent2);outline-offset:2px;}
+.drop-zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.65rem;}
+.drop-zone{border:1.5px dashed var(--dim);border-radius:var(--radius);padding:.55rem .7rem;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;transition:border-color .2s,background .2s;background:#fff;}
+.drop-zone.drag-over{border-color:var(--accent2);background:var(--accent2-lt);}
+.drop-zone.correct{border-color:var(--accent);background:var(--accent-lt);}
+.drop-zone.wrong{border-color:var(--danger);background:var(--danger-lt);animation:shake .4s;}
+.drop-zone .zone-label{font-size:.67rem;color:var(--dim);font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;}
+.drop-zone .placed-chip{background:var(--accent-lt);border:1px solid var(--accent);color:var(--accent);padding:2px 9px;border-radius:13px;font-size:.76rem;}
+
+.procedure-steps{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.5rem;}
+.proc-step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s;box-shadow:var(--shadow);}
+.proc-step.current{border-color:var(--accent3);}
+.proc-step.done-step{border-color:#b6ddc6;opacity:.75;}
+.proc-step-header{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;}
+.step-number{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;flex-shrink:0;}
+.step-number.pending{background:var(--bg3);color:var(--dim);border:1px solid var(--border);}
+.step-number.current-num{background:var(--accent3);color:#fff;font-weight:500;}
+.step-number.done-num{background:var(--accent);color:#fff;}
+.proc-step-title{flex:1;font-size:.88rem;color:var(--text2);}
+.proc-step-body{padding:0 1rem 1rem 3.3rem;display:none;}
+.proc-step.current .proc-step-body{display:block;}
+.proc-step-body p{font-size:.83rem;color:var(--muted);margin-bottom:.7rem;line-height:1.6;}
+
+.action-btn{display:inline-flex;align-items:center;gap:.35rem;padding:7px 18px;border-radius:var(--radius);border:none;font-size:.83rem;font-family:var(--sans);cursor:pointer;transition:all .18s;font-weight:500;}
+.action-btn:focus{outline:2px solid var(--accent2);outline-offset:3px;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#155e34;}
+.btn-primary:disabled{background:var(--dim);color:var(--bg2);cursor:not-allowed;}
+.btn-secondary{background:transparent;color:var(--accent2);border:1px solid var(--accent2);}
+.btn-secondary:hover{background:var(--accent2-lt);}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);}
+.btn-danger:hover{background:var(--danger-lt);}
+.btn-amber{background:var(--accent3);color:#fff;}
+.btn-amber:hover{background:#6f4800;}
+
+.obs-log{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:1.5rem;overflow:hidden;box-shadow:var(--shadow);}
+.obs-log-header{background:var(--bg2);padding:.65rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.obs-log-header h3{font-size:.75rem;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.obs-log-entries{padding:.9rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;max-height:200px;overflow-y:auto;}
+.obs-entry{display:flex;gap:.65rem;align-items:flex-start;padding:.45rem .7rem;background:var(--bg);border-radius:var(--radius);font-size:.8rem;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.obs-timestamp{font-family:var(--mono);font-size:.68rem;color:var(--dim);white-space:nowrap;padding-top:1px;}
+.obs-text{color:var(--text2);}
+.obs-text.obs-correct{color:var(--accent);}
+.obs-text.obs-wrong{color:var(--danger);}
+
+.report-section{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.35rem;margin-bottom:1.35rem;box-shadow:var(--shadow);}
+.report-section h3{font-family:var(--serif);font-size:1.05rem;margin-bottom:.9rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);color:var(--text);}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.9rem;}
+@media(max-width:500px){.report-grid{grid-template-columns:1fr;}}
+.report-stat{background:var(--bg);border-radius:var(--radius);padding:.8rem;text-align:center;border:1px solid var(--border);}
+.report-stat .stat-val{font-size:1.7rem;font-family:var(--mono);color:var(--accent);font-weight:500;}
+.report-stat .stat-label{font-size:.73rem;color:var(--muted);}
+.report-table{width:100%;border-collapse:collapse;font-size:.81rem;}
+.report-table th{text-align:left;padding:.38rem .7rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);}
+.report-table td{padding:.45rem .7rem;border-bottom:1px solid #f0ede4;}
+.report-table tr:last-child td{border-bottom:none;}
+.status-badge{display:inline-block;padding:2px 7px;border-radius:9px;font-size:.7rem;}
+.status-correct{background:var(--accent-lt);color:var(--accent);}
+.status-wrong{background:var(--danger-lt);color:var(--danger);}
+.status-partial{background:var(--accent3-lt);color:var(--accent3);}
+.reflection-area{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:var(--sans);font-size:.86rem;padding:.7rem .9rem;resize:vertical;min-height:90px;margin-top:.45rem;line-height:1.6;}
+.reflection-area:focus{outline:2px solid var(--accent2);outline-offset:2px;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem;}
+.modal-overlay.hidden{display:none;}
+.modal-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.18);}
+.modal-box.modal-warn{border-top:3px solid var(--warn);}
+.modal-icon{font-size:2rem;margin-bottom:.6rem;}
+.modal-box h3{font-size:1rem;font-family:var(--serif);margin-bottom:.45rem;color:var(--text);}
+.modal-box p{font-size:.86rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.modal-consequence{background:var(--warn-lt);border:1px solid #fed7aa;border-radius:var(--radius);padding:.65rem .9rem;font-size:.8rem;color:var(--warn);margin-bottom:1.1rem;}
+.modal-actions{display:flex;gap:.65rem;flex-wrap:wrap;}
+
+.section-nav-btn{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--border);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.timer-display{font-family:var(--mono);font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;}
+.timer-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+/* SVG annotation labels */
+.ann-line{stroke:#6b6860;stroke-width:0.8;stroke-dasharray:4,3;}
+.ann-text{font-family:'DM Sans',sans-serif;font-size:11px;fill:#1a6b3c;font-weight:500;}
+.ann-dot{fill:#1a6b3c;}
+.hs-ring{fill:none;stroke:#1355a0;stroke-width:1.5;stroke-dasharray:5,3;}
+.hs-ring-identified{stroke:#1a6b3c;}
+.hs-pulse{fill:none;stroke:#1355a0;stroke-width:1;opacity:.4;}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="lab-header" role="banner">
+  <div class="lab-logo" aria-hidden="true">
+    <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="13" cy="13" rx="10" ry="6" stroke="#fff" stroke-width="1.5" fill="none"/>
+      <ellipse cx="13" cy="13" rx="4" ry="9" stroke="#fff" stroke-width="1.2" fill="none"/>
+      <line x1="3" y1="13" x2="23" y2="13" stroke="#fff" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="lab-title">
+    <h1>Virtual Invertebrate Dissection Lab</h1>
+    <p>General Biology 2 · <em>Lumbricus terrestris</em> (Common Earthworm) · Lab Module 7</p>
+  </div>
+  <div class="lab-meta">
+    <span class="badge badge-green">ADA Compliant</span>
+    <span class="badge badge-blue">Interactive</span>
+    <span class="badge badge-amber">Gradeable</span>
+  </div>
+</header>
+
+<div class="progress-bar-wrap" role="progressbar" aria-label="Lab progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-region">
+  <span class="progress-label">Lab Progress</span>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <span class="progress-score" id="score-display" aria-live="polite">Score: 0 pts</span>
+  <div class="timer-display" role="timer" aria-label="Time elapsed">
+    <div class="timer-dot" aria-hidden="true"></div>
+    <span id="timer-display">00:00</span>
+  </div>
+</div>
+
+<nav class="section-nav" aria-label="Lab sections">
+  <div class="nav-step active" id="nav-0" aria-current="step"><div class="step-num" aria-hidden="true">1</div>Pre-Lab</div>
+  <div class="nav-step" id="nav-1"><div class="step-num" aria-hidden="true">2</div>Safety &amp; Setup</div>
+  <div class="nav-step" id="nav-2"><div class="step-num" aria-hidden="true">3</div>External Anatomy</div>
+  <div class="nav-step" id="nav-3"><div class="step-num" aria-hidden="true">4</div>Dissection</div>
+  <div class="nav-step" id="nav-4"><div class="step-num" aria-hidden="true">5</div>Internal Anatomy</div>
+  <div class="nav-step" id="nav-5"><div class="step-num" aria-hidden="true">6</div>Organ Labeling</div>
+  <div class="nav-step" id="nav-6"><div class="step-num" aria-hidden="true">7</div>Lab Report</div>
+</nav>
+
+<div class="lab-main">
+<aside class="lab-sidebar" aria-label="Lab tools and reference">
+  <div class="sidebar-card">
+    <h3>Glossary</h3>
+    <div class="glossary-term"><strong>Annelida</strong><span>Phylum of segmented worms</span></div>
+    <div class="glossary-term"><strong>Clitellum</strong><span>Reproductive band, segs 32–37</span></div>
+    <div class="glossary-term"><strong>Setae</strong><span>Bristles for locomotion</span></div>
+    <div class="glossary-term"><strong>Nephridia</strong><span>Excretory organs per segment</span></div>
+    <div class="glossary-term"><strong>Coelom</strong><span>Fluid-filled body cavity</span></div>
+    <div class="glossary-term"><strong>Typhlosole</strong><span>Intestinal fold; increases surface area</span></div>
+    <div class="glossary-term"><strong>Dorsal vessel</strong><span>Main pulsing blood vessel</span></div>
+  </div>
+  <div class="sidebar-card">
+    <h3>Safety Protocol</h3>
+    <div class="safety-item">Wear gloves at all times</div>
+    <div class="safety-item">Never cut toward your body</div>
+    <div class="safety-item">Report spills immediately</div>
+    <div class="safety-item">Preserve specimens properly</div>
+    <div class="safety-item">Wash hands after lab</div>
+  </div>
+  <div class="sidebar-card">
+    <h3>Score Breakdown</h3>
+    <div style="font-size:.78rem;color:var(--muted);line-height:2;">
+      <div style="display:flex;justify-content:space-between;"><span>Knowledge Checks</span><span id="kc-score" style="color:var(--accent);font-family:var(--mono);font-weight:500;">0/20</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>External Anatomy</span><span id="ext-score" style="color:var(--accent);font-family:var(--mono);font-weight:500;">0/18</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Dissection Steps</span><span id="proc-score" style="color:var(--accent);font-family:var(--mono);font-weight:500;">0/20</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Internal Anatomy</span><span id="int-score" style="color:var(--accent);font-family:var(--mono);font-weight:500;">0/21</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>Organ Labeling</span><span id="label-score" style="color:var(--accent);font-family:var(--mono);font-weight:500;">0/28</span></div>
+    </div>
+  </div>
+</aside>
+
+<main id="main-content" class="lab-content" tabindex="-1">
+<h2 class="sr-only">Lab content — follow each section to complete the virtual dissection</h2>
+
+<!-- ═══ SECTION 0: PRE-LAB ═══ -->
+<section class="section-panel active" id="section-0" aria-label="Pre-Lab Knowledge Check">
+  <div class="section-intro">
+    <h2>Pre-Lab: Background Knowledge</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Before the dissection, demonstrate your understanding of invertebrate biology. Wrong answers deduct points and require correction before proceeding.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Recall the taxonomic classification, anatomy, and evolutionary significance of annelids prior to dissection.</div>
+  </div>
+
+  <div class="knowledge-check" id="kc-0">
+    <h3>Knowledge Check 1 of 4</h3>
+    <p class="kc-question">The earthworm <em>Lumbricus terrestris</em> belongs to which phylum?</p>
+    <div class="kc-options" role="radiogroup" aria-label="Select the correct phylum">
+      <button class="kc-option" onclick="checkAnswer(this,'kc-0','wrong','Platyhelminthes are flatworms — not segmented. Review your invertebrate phyla.')" aria-pressed="false">Platyhelminthes</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-0','correct','')" aria-pressed="false">Annelida</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-0','wrong','Nematoda are roundworms — they lack true segmentation.')" aria-pressed="false">Nematoda</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-0','wrong','Arthropoda have exoskeletons and jointed appendages — earthworms have neither.')" aria-pressed="false">Arthropoda</button>
+    </div>
+    <div class="kc-feedback" id="fb-kc-0" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="knowledge-check" id="kc-1">
+    <h3>Knowledge Check 2 of 4</h3>
+    <p class="kc-question">What characteristic feature gives annelids their name and distinguishes them from other worms?</p>
+    <div class="kc-options" role="radiogroup">
+      <button class="kc-option" onclick="checkAnswer(this,'kc-1','wrong','Exoskeletons are an arthropod trait. Earthworms have a hydrostatic skeleton.')" aria-pressed="false">Presence of an exoskeleton</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-1','wrong','Radial symmetry defines echinoderms and cnidarians — annelids are bilaterally symmetrical.')" aria-pressed="false">Radial body symmetry</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-1','correct','')" aria-pressed="false">Metameric (segmented) body plan</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-1','wrong','A notochord is a chordate feature — earthworms are invertebrates with no notochord.')" aria-pressed="false">Presence of a notochord</button>
+    </div>
+    <div class="kc-feedback" id="fb-kc-1" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="knowledge-check" id="kc-2">
+    <h3>Knowledge Check 3 of 4</h3>
+    <p class="kc-question">Earthworms are described as <em>hermaphroditic</em>. What does this mean?</p>
+    <div class="kc-options" role="radiogroup">
+      <button class="kc-option" onclick="checkAnswer(this,'kc-2','wrong','Earthworms do NOT reproduce asexually by splitting — they still require cross-fertilization with a partner.')" aria-pressed="false">They reproduce asexually by splitting in half</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-2','correct','')" aria-pressed="false">Each individual possesses both male and female reproductive organs</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-2','wrong','Earthworms DO have a defined reproductive apparatus — they are simultaneously hermaphroditic.')" aria-pressed="false">They have no defined reproductive sex</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-2','wrong','Sequential sex change describes protandry/protogyny in fish — earthworms are simultaneously hermaphroditic.')" aria-pressed="false">They change sex seasonally</button>
+    </div>
+    <div class="kc-feedback" id="fb-kc-2" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="knowledge-check" id="kc-3">
+    <h3>Knowledge Check 4 of 4</h3>
+    <p class="kc-question">Which type of circulatory system do earthworms possess?</p>
+    <div class="kc-options" role="radiogroup">
+      <button class="kc-option" onclick="checkAnswer(this,'kc-3','wrong','An open system (like insects) bathes organs in hemolymph with no capillary network. Earthworm blood stays enclosed in vessels.')" aria-pressed="false">Open circulatory system</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-3','correct','')" aria-pressed="false">Closed circulatory system with dorsal and ventral vessels</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-3','wrong','Earthworms DO have a vascular circulatory system — oxygen transport requires blood vessels.')" aria-pressed="false">No circulatory system</button>
+      <button class="kc-option" onclick="checkAnswer(this,'kc-3','wrong','A lymphatic system supplements vertebrate circulation. Earthworms rely on a complete closed vascular circuit.')" aria-pressed="false">Lymphatic system only</button>
+    </div>
+    <div class="kc-feedback" id="fb-kc-3" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="section-nav-btn">
+    <button class="action-btn btn-primary" onclick="goToSection(1)" id="next-0" disabled aria-label="Proceed to Safety and Setup">Next: Safety &amp; Setup →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 1: SAFETY ═══ -->
+<section class="section-panel" id="section-1" aria-label="Safety and Setup">
+  <div class="section-intro">
+    <h2>Safety Protocol &amp; Lab Setup</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Before handling the specimen, complete all safety and setup steps. Skipping steps in a real lab has consequences — this simulation enforces the same standards.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Identify required PPE and proper setup procedures before biological specimen dissection.</div>
+  </div>
+  <div class="procedure-steps" id="safety-steps">
+    <div class="proc-step current" id="sstep-0">
+      <div class="proc-step-header">
+        <div class="step-number current-num">1</div>
+        <span class="proc-step-title">Put on Personal Protective Equipment (PPE)</span>
+      </div>
+      <div class="proc-step-body">
+        <p>Preserved specimens contain chemical fixatives that are skin and mucous membrane irritants. Select all required PPE before touching the specimen.</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:.75rem;">
+          <div id="ppe-gloves" onclick="selectPPE('gloves')" class="action-btn btn-secondary" role="button" tabindex="0" aria-pressed="false" onkeydown="if(event.key==='Enter'||event.key===' ')selectPPE('gloves')">Nitrile Gloves</div>
+          <div id="ppe-goggles" onclick="selectPPE('goggles')" class="action-btn btn-secondary" role="button" tabindex="0" aria-pressed="false" onkeydown="if(event.key==='Enter'||event.key===' ')selectPPE('goggles')">Safety Goggles</div>
+          <div id="ppe-apron" onclick="selectPPE('apron')" class="action-btn btn-secondary" role="button" tabindex="0" aria-pressed="false" onkeydown="if(event.key==='Enter'||event.key===' ')selectPPE('apron')">Lab Apron</div>
+        </div>
+        <p id="ppe-status" style="font-size:.8rem;color:var(--muted);">Select all three items to continue.</p>
+      </div>
+    </div>
+    <div class="proc-step" id="sstep-1">
+      <div class="proc-step-header">
+        <div class="step-number pending">2</div>
+        <span class="proc-step-title">Place the specimen with correct orientation</span>
+      </div>
+      <div class="proc-step-body">
+        <p>Using forceps, place the preserved earthworm in the wax dissection pan. The <strong>dorsal side</strong> (darker, with dorsal pores visible) must face upward for proper incision access.</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-secondary" onclick="placeSpecimen('dorsal')">Place Dorsal Side Up (correct)</button>
+          <button class="action-btn btn-danger" onclick="placeSpecimen('ventral')">Place Ventral Side Up (wrong)</button>
+        </div>
+      </div>
+    </div>
+    <div class="proc-step" id="sstep-2">
+      <div class="proc-step-header">
+        <div class="step-number pending">3</div>
+        <span class="proc-step-title">Identify the anterior end</span>
+      </div>
+      <div class="proc-step-body">
+        <p>Before any incision, confirm which end is anterior. The clitellum sits closer to the anterior (front) end, at approximately segments 32–37.</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-secondary" onclick="identifyAnterior('correct')">The end with the prostomium/mouth</button>
+          <button class="action-btn btn-secondary" onclick="identifyAnterior('wrong')">The end with the pygidium/anus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-nav-btn">
+    <button class="action-btn btn-secondary" onclick="goToSection(0)">← Back</button>
+    <button class="action-btn btn-primary" onclick="goToSection(2)" id="next-1" disabled>Next: External Anatomy →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: EXTERNAL ANATOMY (Detailed SVG) ═══ -->
+<section class="section-panel" id="section-2" aria-label="External Anatomy">
+  <div class="section-intro">
+    <h2>External Anatomy</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Examine the dorsal surface of the specimen. Click each labeled hotspot (dashed ring) to identify the structure and learn its function. All 6 must be identified to continue.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Identify and describe all major external structures of <em>Lumbricus terrestris</em> including prostomium, clitellum, setae, dorsal pores, segments, and pygidium.</div>
+  </div>
+
+  <div class="dissection-stage">
+    <div class="stage-toolbar">
+      <span class="stlabel">Dorsal view — preserved specimen, 1× magnification</span>
+      <span id="ext-progress-label" aria-live="polite" style="font-size:.75rem;font-family:var(--mono);color:var(--accent3);">0/6 identified</span>
+    </div>
+
+    <!-- REALISTIC EXTERNAL ANATOMY SVG -->
+    <div class="worm-canvas-wrap" style="background:#e8e4d8;padding:1.5rem 0;">
+      <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Realistic dorsal-view diagram of Lumbricus terrestris — click each dashed circle to identify structures"
+           style="max-width:860px;">
+        <title>Lumbricus terrestris — External Dorsal Anatomy</title>
+        <desc>Scientific illustration showing the dorsal surface of a preserved earthworm with hotspots for prostomium, clitellum, body segments, setae, dorsal pores, and pygidium.</desc>
+        <defs>
+          <radialGradient id="wbody" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#8b5e3c"/>
+            <stop offset="60%" stop-color="#6b4020"/>
+            <stop offset="100%" stop-color="#4a2a0e"/>
+          </radialGradient>
+          <radialGradient id="wclitel" cx="50%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#c4855a"/>
+            <stop offset="70%" stop-color="#a06038"/>
+            <stop offset="100%" stop-color="#7a4018"/>
+          </radialGradient>
+          <radialGradient id="wprost" cx="40%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#9a6845"/>
+            <stop offset="100%" stop-color="#5a3015"/>
+          </radialGradient>
+          <radialGradient id="wpygid" cx="55%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#7a5030"/>
+            <stop offset="100%" stop-color="#3a1808"/>
+          </radialGradient>
+          <linearGradient id="dorsalStripe" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a3010" stop-opacity=".45"/>
+            <stop offset="100%" stop-color="#3a1800" stop-opacity=".1"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ── BODY BASE ── -->
+        <!-- Main body ellipse -->
+        <ellipse cx="430" cy="150" rx="380" ry="62" fill="url(#wbody)"/>
+        <!-- Dorsal midline ridge (highlight) -->
+        <ellipse cx="430" cy="138" rx="370" ry="26" fill="url(#dorsalStripe)"/>
+        <!-- Ventral taper (subtly flatten lower edge) -->
+        <ellipse cx="430" cy="175" rx="375" ry="32" fill="#3a1808" opacity=".18"/>
+
+        <!-- ── CLITELLUM (segments 32–37) ── bulges outward slightly -->
+        <ellipse cx="226" cy="150" rx="56" ry="68" fill="url(#wclitel)"/>
+        <!-- Clitellum surface texture rings -->
+        <ellipse cx="226" cy="150" rx="52" ry="63" fill="none" stroke="#c09070" stroke-width=".6" opacity=".4"/>
+        <ellipse cx="226" cy="150" rx="44" ry="55" fill="none" stroke="#c09070" stroke-width=".5" opacity=".25"/>
+
+        <!-- ── SEGMENT RINGS ── drawn as paired lines with slight curvature -->
+        <!-- anterior segments (narrow) -->
+        <g stroke="#3a1a05" stroke-width="0.9" opacity="0.55" fill="none">
+          <!-- very anterior tight segments -->
+          <path d="M 68,118 Q 72,150 68,182"/>
+          <path d="M 82,112 Q 86,150 82,188"/>
+          <path d="M 97,108 Q 102,150 97,192"/>
+          <path d="M 113,105 Q 118,150 113,195"/>
+          <path d="M 130,103 Q 135,150 130,197"/>
+          <path d="M 148,101 Q 153,150 148,199"/>
+          <path d="M 167,100 Q 172,150 167,200"/>
+          <!-- clitellum zone lines -->
+          <path d="M 172,88 Q 177,150 172,212"/>
+          <path d="M 185,86 Q 190,150 185,214"/>
+          <path d="M 203,85 Q 208,150 203,215"/>
+          <path d="M 220,84 Q 225,150 220,216"/>
+          <path d="M 238,84 Q 243,150 238,216"/>
+          <path d="M 256,85 Q 261,150 256,215"/>
+          <path d="M 273,86 Q 278,150 273,214"/>
+          <path d="M 288,88 Q 293,150 288,212"/>
+          <!-- mid body — wider spacing -->
+          <path d="M 310,92 Q 315,150 310,208"/>
+          <path d="M 338,91 Q 343,150 338,209"/>
+          <path d="M 366,90 Q 371,150 366,210"/>
+          <path d="M 394,90 Q 399,150 394,210"/>
+          <path d="M 422,90 Q 427,150 422,210"/>
+          <path d="M 450,90 Q 455,150 450,210"/>
+          <path d="M 478,90 Q 483,150 478,210"/>
+          <path d="M 506,91 Q 511,150 506,209"/>
+          <path d="M 534,91 Q 539,150 534,209"/>
+          <path d="M 562,92 Q 567,150 562,208"/>
+          <path d="M 590,93 Q 595,150 590,207"/>
+          <path d="M 617,95 Q 622,150 617,205"/>
+          <path d="M 643,97 Q 648,150 643,203"/>
+          <path d="M 668,100 Q 673,150 668,200"/>
+          <path d="M 692,104 Q 697,150 692,196"/>
+          <path d="M 715,108 Q 720,150 715,192"/>
+          <path d="M 736,112 Q 741,150 736,188"/>
+          <path d="M 755,117 Q 760,150 755,183"/>
+        </g>
+
+        <!-- ── DORSAL PORES (tiny midline dots, segs 8/9 onward) ── -->
+        <g fill="#2a1005" opacity="0.75">
+          <circle cx="350" cy="128" r="2.2"/>
+          <circle cx="378" cy="127" r="2.2"/>
+          <circle cx="406" cy="127" r="2.2"/>
+          <circle cx="434" cy="127" r="2.2"/>
+          <circle cx="462" cy="127" r="2.2"/>
+          <circle cx="490" cy="127" r="2.2"/>
+          <circle cx="518" cy="128" r="2.2"/>
+          <circle cx="546" cy="128" r="2.2"/>
+          <circle cx="574" cy="129" r="2.2"/>
+          <circle cx="602" cy="130" r="2.2"/>
+          <circle cx="630" cy="131" r="2.2"/>
+          <circle cx="657" cy="133" r="2.2"/>
+        </g>
+        <!-- Pore highlight ring (makes them visible) -->
+        <g fill="none" stroke="#7a4a20" stroke-width="0.7" opacity="0.5">
+          <circle cx="406" cy="127" r="3.5"/>
+          <circle cx="462" cy="127" r="3.5"/>
+          <circle cx="518" cy="128" r="3.5"/>
+          <circle cx="574" cy="129" r="3.5"/>
+        </g>
+
+        <!-- ── SETAE (4 pairs per segment — visible on lower flanks) ── -->
+        <g stroke="#2a0e02" stroke-width="1.1" stroke-linecap="round" opacity="0.75">
+          <!-- pair rows on several segments mid-body -->
+          <line x1="312" y1="205" x2="308" y2="215"/><line x1="321" y1="207" x2="319" y2="217"/>
+          <line x1="340" y1="205" x2="336" y2="215"/><line x1="349" y1="206" x2="347" y2="216"/>
+          <line x1="368" y1="204" x2="364" y2="214"/><line x1="377" y1="205" x2="375" y2="215"/>
+          <line x1="396" y1="204" x2="392" y2="214"/><line x1="405" y1="204" x2="403" y2="214"/>
+          <line x1="424" y1="204" x2="420" y2="214"/><line x1="433" y1="204" x2="431" y2="214"/>
+          <line x1="452" y1="204" x2="448" y2="214"/><line x1="461" y1="204" x2="459" y2="214"/>
+          <line x1="480" y1="204" x2="476" y2="214"/><line x1="489" y1="205" x2="487" y2="215"/>
+          <line x1="508" y1="205" x2="504" y2="215"/><line x1="517" y1="205" x2="515" y2="215"/>
+          <!-- same on dorsal lateral flanks (less visible) -->
+          <line x1="312" y1="96" x2="309" y2="87" opacity=".5"/><line x1="322" y1="94" x2="320" y2="85" opacity=".5"/>
+          <line x1="340" y1="95" x2="337" y2="86" opacity=".5"/><line x1="350" y1="93" x2="348" y2="84" opacity=".5"/>
+          <line x1="368" y1="94" x2="365" y2="85" opacity=".5"/><line x1="378" y1="93" x2="376" y2="84" opacity=".5"/>
+          <line x1="396" y1="93" x2="393" y2="84" opacity=".5"/><line x1="406" y1="92" x2="404" y2="83" opacity=".5"/>
+        </g>
+
+        <!-- ── PROSTOMIUM ── -->
+        <ellipse cx="44" cy="150" rx="26" ry="44" fill="url(#wprost)"/>
+        <!-- mouth slit -->
+        <ellipse cx="44" cy="158" rx="8" ry="5" fill="#2a0e00" opacity=".6"/>
+        <!-- prostomium lobe outline -->
+        <ellipse cx="44" cy="143" rx="16" ry="22" fill="none" stroke="#8a5830" stroke-width=".8" opacity=".5"/>
+
+        <!-- ── PYGIDIUM ── -->
+        <ellipse cx="800" cy="150" rx="20" ry="40" fill="url(#wpygid)"/>
+        <!-- anus -->
+        <ellipse cx="804" cy="150" rx="6" ry="8" fill="#1a0800" opacity=".7"/>
+
+        <!-- ══════════════════════════════
+             INTERACTIVE HOTSPOTS
+        ══════════════════════════════ -->
+
+        <!-- HOTSPOT: Prostomium -->
+        <g class="hotspot" id="hs-prostomium" tabindex="0" role="button"
+           aria-label="Click to identify: Prostomium (anterior lobe)"
+           onclick="identifyExternal('prostomium')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('prostomium')">
+          <ellipse id="ring-prostomium" class="hs-ring" cx="44" cy="148" rx="32" ry="52">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Clitellum -->
+        <g class="hotspot" id="hs-clitellum" tabindex="0" role="button"
+           aria-label="Click to identify: Clitellum (reproductive band)"
+           onclick="identifyExternal('clitellum')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('clitellum')">
+          <ellipse id="ring-clitellum" class="hs-ring" cx="226" cy="150" rx="62" ry="76">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Segments (mid body zone) -->
+        <g class="hotspot" id="hs-segments" tabindex="0" role="button"
+           aria-label="Click to identify: Body segments (metameres)"
+           onclick="identifyExternal('segments')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('segments')">
+          <rect id="ring-segments" class="hs-ring" x="380" y="88" width="80" height="124" rx="6">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- HOTSPOT: Setae -->
+        <g class="hotspot" id="hs-setae" tabindex="0" role="button"
+           aria-label="Click to identify: Setae (locomotory bristles)"
+           onclick="identifyExternal('setae')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('setae')">
+          <rect id="ring-setae" class="hs-ring" x="440" y="200" width="100" height="28" rx="5">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- HOTSPOT: Dorsal pores -->
+        <g class="hotspot" id="hs-pores" tabindex="0" role="button"
+           aria-label="Click to identify: Dorsal pores"
+           onclick="identifyExternal('pores')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('pores')">
+          <rect id="ring-pores" class="hs-ring" x="460" y="116" width="160" height="24" rx="5">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- HOTSPOT: Pygidium -->
+        <g class="hotspot" id="hs-pygidium" tabindex="0" role="button"
+           aria-label="Click to identify: Pygidium (posterior terminal segment)"
+           onclick="identifyExternal('pygidium')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyExternal('pygidium')">
+          <ellipse id="ring-pygidium" class="hs-ring" cx="800" cy="150" rx="28" ry="48">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.8s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- ══ ANNOTATION LABELS (shown after identification) ══ -->
+        <!-- Prostomium label -->
+        <g id="ann-prostomium" display="none">
+          <line class="ann-line" x1="44" y1="96" x2="44" y2="68"/>
+          <line class="ann-line" x1="44" y1="68" x2="110" y2="58"/>
+          <circle class="ann-dot" cx="44" cy="96" r="2.5"/>
+          <text class="ann-text" x="114" y="62">Prostomium</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="114" y="74">sensory/mouth lobe</text>
+        </g>
+
+        <!-- Clitellum label -->
+        <g id="ann-clitellum" display="none">
+          <line class="ann-line" x1="226" y1="74" x2="226" y2="52"/>
+          <line class="ann-line" x1="226" y1="52" x2="310" y2="42"/>
+          <circle class="ann-dot" cx="226" cy="74" r="2.5"/>
+          <text class="ann-text" x="314" y="46">Clitellum</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="314" y="58">segs 32–37, glandular</text>
+        </g>
+
+        <!-- Segments label -->
+        <g id="ann-segments" display="none">
+          <line class="ann-line" x1="420" y1="88" x2="420" y2="56"/>
+          <line class="ann-line" x1="420" y1="56" x2="500" y2="36"/>
+          <circle class="ann-dot" cx="420" cy="88" r="2.5"/>
+          <text class="ann-text" x="504" y="40">Body segments</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="504" y="52">~150 metameres total</text>
+        </g>
+
+        <!-- Setae label -->
+        <g id="ann-setae" display="none">
+          <line class="ann-line" x1="490" y1="222" x2="490" y2="248"/>
+          <line class="ann-line" x1="490" y1="248" x2="580" y2="262"/>
+          <circle class="ann-dot" cx="490" cy="222" r="2.5"/>
+          <text class="ann-text" x="584" y="256">Setae</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="584" y="268">4 pairs/segment, chitin</text>
+        </g>
+
+        <!-- Dorsal pores label -->
+        <g id="ann-pores" display="none">
+          <line class="ann-line" x1="546" y1="124" x2="546" y2="96"/>
+          <line class="ann-line" x1="546" y1="96" x2="630" y2="78"/>
+          <circle class="ann-dot" cx="546" cy="124" r="2.5"/>
+          <text class="ann-text" x="634" y="82">Dorsal pores</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="634" y="94">excrete coelomic fluid</text>
+        </g>
+
+        <!-- Pygidium label -->
+        <g id="ann-pygidium" display="none">
+          <line class="ann-line" x1="800" y1="100" x2="800" y2="70"/>
+          <line class="ann-line" x1="800" y1="70" x2="730" y2="54"/>
+          <circle class="ann-dot" cx="800" cy="100" r="2.5"/>
+          <text class="ann-text" x="634" y="58">Pygidium</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9.5px;fill:#6b6860;" x="634" y="70">anal terminal segment</text>
+        </g>
+
+        <!-- Scale bar -->
+        <g>
+          <line x1="40" y1="268" x2="90" y2="268" stroke="#6b6860" stroke-width="1"/>
+          <line x1="40" y1="263" x2="40" y2="273" stroke="#6b6860" stroke-width="1"/>
+          <line x1="90" y1="263" x2="90" y2="273" stroke="#6b6860" stroke-width="1"/>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="65" y="282" text-anchor="middle">~5 cm</text>
+        </g>
+        <!-- Specimen label -->
+        <text style="font-family:'Source Serif 4',serif;font-size:10px;fill:#6b6860;font-style:italic;" x="430" y="285" text-anchor="middle">Lumbricus terrestris — dorsal view, preserved specimen</text>
+      </svg>
+    </div>
+
+    <div class="info-panel" id="ext-info" aria-live="polite">
+      <div class="info-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#1a6b3c" stroke-width="1.2"/><line x1="9" y1="8" x2="9" y2="13" stroke="#1a6b3c" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="5.5" r=".9" fill="#1a6b3c"/></svg>
+      </div>
+      <div class="info-text">
+        <h4>Click a dashed structure to identify it</h4>
+        <p>Each animated dashed border marks an interactive hotspot. Click or press Enter/Space to identify the structure and log the observation.</p>
+        <p class="info-hint">Keyboard: Tab to each hotspot, then Enter or Space to select.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="obs-log">
+    <div class="obs-log-header">
+      <h3>Observation Log — External Anatomy</h3>
+      <span id="obs-count" style="font-size:.72rem;color:var(--dim);font-family:var(--mono);" aria-live="polite">0 entries</span>
+    </div>
+    <div class="obs-log-entries" id="obs-entries" role="log" aria-label="Observation log" aria-live="polite">
+      <div class="obs-entry"><span class="obs-timestamp">00:00</span><span class="obs-text">External anatomy exploration started. Click highlighted structures on the diagram.</span></div>
+    </div>
+  </div>
+
+  <div class="section-nav-btn">
+    <button class="action-btn btn-secondary" onclick="goToSection(1)">← Back</button>
+    <button class="action-btn btn-primary" onclick="goToSection(3)" id="next-2" disabled>Next: Dissection →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: DISSECTION PROCEDURE ═══ -->
+<section class="section-panel" id="section-3" aria-label="Dissection Procedure">
+  <div class="section-intro">
+    <h2>Dissection Procedure</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Follow each step in order. Selecting the wrong tool or technique triggers realistic consequences and point deductions — just as in a real lab.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Execute proper dissection technique including correct incision placement, depth control, and specimen pinning to expose internal organs without damage.</div>
+  </div>
+  <div class="dissection-stage">
+    <div class="stage-toolbar">
+      <span class="stlabel" id="dissect-status-label">Select a tool, then choose an action below</span>
+      <button class="tool-btn" id="tb-scissors" onclick="selectTool('scissors')" aria-pressed="false">Scissors</button>
+      <button class="tool-btn" id="tb-probe" onclick="selectTool('probe')" aria-pressed="false">Probe</button>
+      <button class="tool-btn" id="tb-pin" onclick="selectTool('pin')" aria-pressed="false">Pins</button>
+      <button class="tool-btn" id="tb-forceps" onclick="selectTool('forceps')" aria-pressed="false">Forceps</button>
+    </div>
+    <div class="worm-canvas-wrap" style="background:#ddd8cc;min-height:220px;">
+      <svg id="dissect-svg" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dissection stage showing worm specimen in tray">
+        <title>Dissection stage</title>
+        <!-- Wax tray -->
+        <rect x="10" y="10" width="840" height="200" rx="12" fill="#c8c0a8" stroke="#a09880" stroke-width="1"/>
+        <!-- Worm body -->
+        <ellipse cx="430" cy="110" rx="375" ry="58" fill="#6b4020"/>
+        <ellipse cx="430" cy="100" rx="365" ry="24" fill="#5a3010" opacity=".5"/>
+        <g stroke="#3a1a05" stroke-width=".9" opacity=".5" fill="none">
+          <path d="M 82,82 Q 87,110 82,138"/><path d="M 105,78 Q 110,110 105,142"/><path d="M 130,76 Q 135,110 130,144"/>
+          <path d="M 157,75 Q 162,110 157,145"/><path d="M 186,75 Q 191,110 186,145"/><path d="M 216,75 Q 221,110 216,145"/>
+          <path d="M 248,75 Q 253,110 248,145"/><path d="M 282,75 Q 287,110 282,145"/>
+          <path d="M 318,75 Q 323,110 318,145"/><path d="M 355,75 Q 360,110 355,145"/>
+          <path d="M 393,75 Q 398,110 393,145"/><path d="M 431,75 Q 436,110 431,145"/>
+          <path d="M 469,75 Q 474,110 469,145"/><path d="M 507,76 Q 512,110 507,144"/>
+          <path d="M 545,76 Q 550,110 545,144"/><path d="M 582,77 Q 587,110 582,143"/>
+          <path d="M 618,78 Q 623,110 618,142"/><path d="M 652,80 Q 657,110 652,140"/>
+          <path d="M 684,82 Q 689,110 684,138"/><path d="M 714,85 Q 719,110 714,135"/>
+          <path d="M 742,89 Q 747,110 742,131"/>
+        </g>
+        <!-- Clitellum -->
+        <ellipse cx="195" cy="110" rx="50" ry="65" fill="#a06038"/>
+        <!-- Prostomium -->
+        <ellipse cx="46" cy="110" rx="24" ry="42" fill="#8a5028"/>
+        <!-- Pygidium -->
+        <ellipse cx="794" cy="110" rx="18" ry="38" fill="#5a3015"/>
+        <!-- Dynamic incision / pins layers -->
+        <g id="pin-group"></g>
+        <g id="incision-group"></g>
+        <g id="flap-group"></g>
+      </svg>
+    </div>
+    <div class="info-panel" id="dissect-info" aria-live="polite">
+      <div class="info-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14 L14 4" stroke="#1a6b3c" stroke-width="1.5" stroke-linecap="round"/><path d="M9 4 L14 4 L14 9" stroke="#1a6b3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="info-text">
+        <h4>Select a tool from the toolbar above</h4>
+        <p>Then follow the step instructions and click the correct action button. Wrong choices trigger realistic consequence dialogs.</p>
+      </div>
+    </div>
+  </div>
+  <div class="procedure-steps" id="dissect-steps">
+    <div class="proc-step current" id="dstep-0">
+      <div class="proc-step-header"><div class="step-number current-num">1</div><span class="proc-step-title">Make the initial incision — select the correct tool</span></div>
+      <div class="proc-step-body">
+        <p>You need a shallow dorsal midline incision from segment 5 to segment 35. The blade tip must be slightly elevated to avoid piercing the digestive tract. Which tool do you use?</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-secondary" onclick="dissectAction('incision','scissors')">Use Scissors (begin incision)</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('incision','forceps')">Use Forceps (begin incision)</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('incision','pin')">Use Pins (begin incision)</button>
+        </div>
+      </div>
+    </div>
+    <div class="proc-step" id="dstep-1">
+      <div class="proc-step-header"><div class="step-number pending">2</div><span class="proc-step-title">Extend the incision in the correct direction</span></div>
+      <div class="proc-step-body">
+        <p>Extend the cut anteriorly toward the prostomium. Keep scissors nearly horizontal to stay in the body wall, not deep into the organs.</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-secondary" onclick="dissectAction('direction','dorsal-anterior')">Anteriorly along dorsal midline</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('direction','ventral')">Toward the ventral surface</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('direction','lateral')">Laterally across segments</button>
+        </div>
+      </div>
+    </div>
+    <div class="proc-step" id="dstep-2">
+      <div class="proc-step-header"><div class="step-number pending">3</div><span class="proc-step-title">Pin the body wall open</span></div>
+      <div class="proc-step-body">
+        <p>Use dissection pins to spread and secure the body wall to the wax tray. How many pins per side adequately expose the coelom without tearing tissue?</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-danger" onclick="dissectAction('pins','1')">1 pin per side</button>
+          <button class="action-btn btn-secondary" onclick="dissectAction('pins','4-6')">4–6 pins per side</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('pins','12')">12 pins per side</button>
+        </div>
+      </div>
+    </div>
+    <div class="proc-step" id="dstep-3">
+      <div class="proc-step-header"><div class="step-number pending">4</div><span class="proc-step-title">Flood the coelom for visibility</span></div>
+      <div class="proc-step-body">
+        <p>After pinning, flood the specimen to keep organs hydrated and improve optical contrast. What fluid do you use?</p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;">
+          <button class="action-btn btn-secondary" onclick="dissectAction('flood','saline')">Physiological saline (0.9% NaCl)</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('flood','water')">Tap water</button>
+          <button class="action-btn btn-danger" onclick="dissectAction('flood','alcohol')">70% ethanol</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-nav-btn">
+    <button class="action-btn btn-secondary" onclick="goToSection(2)">← Back</button>
+    <button class="action-btn btn-primary" onclick="goToSection(4)" id="next-3" disabled>Next: Internal Anatomy →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: INTERNAL ANATOMY (Detailed SVG) ═══ -->
+<section class="section-panel" id="section-4" aria-label="Internal Anatomy">
+  <div class="section-intro">
+    <h2>Internal Anatomy</h2>
+    <p style="color:var(--muted);font-size:.88rem;">The specimen is pinned open. Click each organ (dashed ring) to identify it and log the observation. All 7 internal organs must be identified to continue.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Locate and describe the function of the pharynx, esophagus, crop, gizzard, intestine, dorsal blood vessel, and seminal vesicles.</div>
+  </div>
+
+  <div class="dissection-stage">
+    <div class="stage-toolbar">
+      <span class="stlabel">Internal view — dorsal incision, body wall pinned, saline added</span>
+      <span id="int-progress-label" aria-live="polite" style="font-size:.75rem;font-family:var(--mono);color:var(--accent3);">0/7 identified</span>
+    </div>
+
+    <!-- REALISTIC INTERNAL ANATOMY SVG -->
+    <div class="worm-canvas-wrap" style="background:#d8d2c2;padding:1rem 0;">
+      <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Internal anatomy of opened earthworm — click dashed rings to identify each organ"
+           style="max-width:860px;">
+        <title>Lumbricus terrestris — Internal Anatomy (dissected)</title>
+        <desc>Dorsal view of dissected earthworm showing pinned body wall flaps and internal organs: pharynx, esophagus, crop, gizzard, intestine, dorsal blood vessel, and seminal vesicles.</desc>
+        <defs>
+          <radialGradient id="coelom-bg" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#1a0c06"/>
+            <stop offset="100%" stop-color="#0d0602"/>
+          </radialGradient>
+          <linearGradient id="flap-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6b4020"/>
+            <stop offset="100%" stop-color="#8b5530"/>
+          </linearGradient>
+          <linearGradient id="flap-r" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#6b4020"/>
+            <stop offset="100%" stop-color="#8b5530"/>
+          </linearGradient>
+          <radialGradient id="pharynx-g" cx="45%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#d05030"/>
+            <stop offset="100%" stop-color="#8a2810"/>
+          </radialGradient>
+          <radialGradient id="esoph-g" cx="45%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#c84020"/>
+            <stop offset="100%" stop-color="#801808"/>
+          </radialGradient>
+          <radialGradient id="crop-g" cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#e08035"/>
+            <stop offset="100%" stop-color="#9a5010"/>
+          </radialGradient>
+          <radialGradient id="gizzard-g" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#8b4a1a"/>
+            <stop offset="100%" stop-color="#5a2a08"/>
+          </radialGradient>
+          <radialGradient id="intestine-g" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#c88030"/>
+            <stop offset="100%" stop-color="#8a5018"/>
+          </radialGradient>
+          <linearGradient id="dorsal-v-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#cc1818"/>
+            <stop offset="100%" stop-color="#991010"/>
+          </linearGradient>
+          <radialGradient id="semv-g" cx="45%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#9050c0"/>
+            <stop offset="100%" stop-color="#5a2880"/>
+          </radialGradient>
+        </defs>
+
+        <!-- BODY WALL FLAPS (pinned open) -->
+        <!-- Left flap -->
+        <path d="M 50,170 Q 50,60 140,48 L 430,44 L 430,290 L 140,298 Q 50,286 50,170Z" fill="url(#flap-l)" opacity=".85"/>
+        <!-- Right flap -->
+        <path d="M 810,170 Q 810,60 720,48 L 430,44 L 430,290 L 720,298 Q 810,286 810,170Z" fill="url(#flap-r)" opacity=".85"/>
+        <!-- Flap inner lining (peritoneum) -->
+        <path d="M 50,170 Q 50,60 140,48 L 430,44 L 430,290 L 140,298 Q 50,286 50,170Z" fill="none" stroke="#a07050" stroke-width=".8" opacity=".5"/>
+        <path d="M 810,170 Q 810,60 720,48 L 430,44 L 430,290 L 720,298 Q 810,286 810,170Z" fill="none" stroke="#a07050" stroke-width=".8" opacity=".5"/>
+
+        <!-- Coelom interior -->
+        <path d="M 142,50 L 718,50 L 718,290 L 142,290Z" fill="url(#coelom-bg)" rx="2"/>
+
+        <!-- Septa (semi-transparent lines marking segment boundaries inside) -->
+        <g stroke="#2a1408" stroke-width="0.6" opacity="0.45">
+          <line x1="170" y1="50" x2="170" y2="290"/>
+          <line x1="210" y1="50" x2="210" y2="290"/>
+          <line x1="255" y1="50" x2="255" y2="290"/>
+          <line x1="310" y1="50" x2="310" y2="290"/>
+          <line x1="370" y1="50" x2="370" y2="290"/>
+          <line x1="435" y1="50" x2="435" y2="290"/>
+          <line x1="500" y1="50" x2="500" y2="290"/>
+          <line x1="565" y1="50" x2="565" y2="290"/>
+          <line x1="628" y1="50" x2="628" y2="290"/>
+          <line x1="688" y1="50" x2="688" y2="290"/>
+        </g>
+
+        <!-- PIN markers on flap edges -->
+        <g fill="#1355a0" stroke="#0c3a70" stroke-width=".5">
+          <circle cx="145" cy="52" r="4"/><circle cx="210" cy="48" r="4"/><circle cx="285" cy="46" r="4"/>
+          <circle cx="365" cy="46" r="4"/><circle cx="430" cy="45" r="4"/><circle cx="510" cy="46" r="4"/>
+          <circle cx="590" cy="46" r="4"/><circle cx="660" cy="48" r="4"/><circle cx="715" cy="52" r="4"/>
+          <circle cx="145" cy="288" r="4"/><circle cx="210" cy="292" r="4"/><circle cx="285" cy="294" r="4"/>
+          <circle cx="365" cy="294" r="4"/><circle cx="430" cy="295" r="4"/><circle cx="510" cy="294" r="4"/>
+          <circle cx="590" cy="294" r="4"/><circle cx="660" cy="292" r="4"/><circle cx="715" cy="288" r="4"/>
+        </g>
+
+        <!-- ══ INTERNAL ORGANS ══ -->
+
+        <!-- DORSAL BLOOD VESSEL — runs the full length, on top -->
+        <g id="org-dorsal">
+          <rect x="143" y="154" width="574" height="10" rx="5" fill="url(#dorsal-v-g)"/>
+          <!-- aortic arches (5 pairs ~segs 7–11) -->
+          <path d="M 190,159 Q 185,140 175,130 Q 165,120 160,140 Q 158,155 165,162" fill="none" stroke="#cc2020" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 218,159 Q 213,138 203,128 Q 193,118 188,140 Q 186,155 193,162" fill="none" stroke="#cc2020" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 246,159 Q 241,137 231,127 Q 221,117 216,139 Q 214,155 221,162" fill="none" stroke="#cc2020" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 274,159 Q 269,136 259,126 Q 249,116 244,138 Q 242,155 249,162" fill="none" stroke="#cc2020" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 302,159 Q 297,135 287,125 Q 277,115 272,137 Q 270,155 277,162" fill="none" stroke="#cc2020" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- PHARYNX -->
+        <g id="org-pharynx">
+          <ellipse cx="165" cy="170" rx="22" ry="34" fill="url(#pharynx-g)"/>
+          <!-- muscular texture lines -->
+          <ellipse cx="165" cy="170" rx="17" ry="28" fill="none" stroke="#e07050" stroke-width=".7" opacity=".5"/>
+          <ellipse cx="165" cy="170" rx="10" ry="18" fill="none" stroke="#e07050" stroke-width=".5" opacity=".35"/>
+        </g>
+
+        <!-- ESOPHAGUS (narrow connecting tube) -->
+        <g id="org-esophagus">
+          <rect x="187" y="155" width="70" height="28" rx="12" fill="url(#esoph-g)"/>
+          <!-- calciferous glands (bumps on esoph) -->
+          <ellipse cx="210" cy="150" rx="10" ry="8" fill="#c05040" opacity=".7"/>
+          <ellipse cx="235" cy="148" rx="11" ry="9" fill="#c05040" opacity=".7"/>
+          <ellipse cx="210" cy="182" rx="10" ry="8" fill="#c05040" opacity=".7"/>
+          <ellipse cx="235" cy="184" rx="11" ry="9" fill="#c05040" opacity=".7"/>
+        </g>
+
+        <!-- SEMINAL VESICLES (lobular, bilateral) -->
+        <g id="org-seminal">
+          <!-- top pair -->
+          <ellipse cx="215" cy="112" rx="28" ry="18" fill="url(#semv-g)" opacity=".92"/>
+          <ellipse cx="252" cy="108" rx="24" ry="16" fill="url(#semv-g)" opacity=".88"/>
+          <!-- bottom pair -->
+          <ellipse cx="215" cy="228" rx="28" ry="18" fill="url(#semv-g)" opacity=".92"/>
+          <ellipse cx="252" cy="232" rx="24" ry="16" fill="url(#semv-g)" opacity=".88"/>
+          <!-- lobing texture -->
+          <ellipse cx="215" cy="112" rx="22" ry="12" fill="none" stroke="#b070e0" stroke-width=".6" opacity=".4"/>
+          <ellipse cx="215" cy="228" rx="22" ry="12" fill="none" stroke="#b070e0" stroke-width=".6" opacity=".4"/>
+        </g>
+
+        <!-- CROP (distensible sac) -->
+        <g id="org-crop">
+          <ellipse cx="323" cy="170" rx="36" ry="34" fill="url(#crop-g)"/>
+          <ellipse cx="323" cy="170" rx="30" ry="28" fill="none" stroke="#e09050" stroke-width=".7" opacity=".45"/>
+          <ellipse cx="323" cy="170" rx="20" ry="18" fill="none" stroke="#e09050" stroke-width=".5" opacity=".3"/>
+        </g>
+
+        <!-- GIZZARD (thick muscular) -->
+        <g id="org-gizzard">
+          <ellipse cx="395" cy="170" rx="30" ry="32" fill="url(#gizzard-g)"/>
+          <!-- muscular ridges -->
+          <ellipse cx="395" cy="170" rx="24" ry="26" fill="none" stroke="#a06030" stroke-width="1.2" opacity=".5"/>
+          <ellipse cx="395" cy="170" rx="16" ry="18" fill="none" stroke="#a06030" stroke-width="1" opacity=".4"/>
+          <ellipse cx="395" cy="170" rx="8" ry="10" fill="#7a4020" opacity=".3"/>
+        </g>
+
+        <!-- INTESTINE (long, with typhlosole fold) -->
+        <g id="org-intestine">
+          <rect x="428" y="148" width="282" height="42" rx="18" fill="url(#intestine-g)"/>
+          <!-- typhlosole (dorsal infolding) -->
+          <path d="M 430 169 Q 450 160 470 169 Q 490 178 510 169 Q 530 160 550 169 Q 570 178 590 169 Q 610 160 630 169 Q 650 178 670 169 Q 690 160 706 169" fill="none" stroke="#d09040" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          <!-- surface texture -->
+          <rect x="430" y="150" width="278" height="38" rx="17" fill="none" stroke="#d09048" stroke-width=".8" opacity=".4"/>
+        </g>
+
+        <!-- NEPHRIDIA (visible in two segments) -->
+        <g id="org-nephridia" opacity=".0">
+          <path d="M 505,120 Q 520,105 535,112 Q 548,120 540,135 Q 528,142 515,132 Q 503,120 505,120Z" fill="#6080a0" opacity=".75"/>
+          <path d="M 505,218 Q 520,205 535,212 Q 548,220 540,235 Q 528,242 515,232 Q 503,220 505,218Z" fill="#6080a0" opacity=".75"/>
+        </g>
+
+        <!-- ══ INTERACTIVE HOTSPOTS ══ -->
+
+        <!-- HOTSPOT: Pharynx -->
+        <g class="hotspot" id="hs-i-pharynx" tabindex="0" role="button"
+           aria-label="Click to identify: Pharynx"
+           onclick="identifyInternal('pharynx')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('pharynx')">
+          <ellipse id="ring-i-pharynx" class="hs-ring" cx="165" cy="170" rx="28" ry="41">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Esophagus -->
+        <g class="hotspot" id="hs-i-esophagus" tabindex="0" role="button"
+           aria-label="Click to identify: Esophagus and calciferous glands"
+           onclick="identifyInternal('esophagus')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('esophagus')">
+          <rect id="ring-i-esophagus" class="hs-ring" x="183" y="140" width="84" height="54" rx="8">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- HOTSPOT: Seminal vesicles -->
+        <g class="hotspot" id="hs-i-seminal" tabindex="0" role="button"
+           aria-label="Click to identify: Seminal vesicles (reproductive structures)"
+           onclick="identifyInternal('seminal')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('seminal')">
+          <ellipse id="ring-i-seminal" class="hs-ring" cx="233" cy="110" rx="30" ry="22">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Crop -->
+        <g class="hotspot" id="hs-i-crop" tabindex="0" role="button"
+           aria-label="Click to identify: Crop (food storage)"
+           onclick="identifyInternal('crop')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('crop')">
+          <ellipse id="ring-i-crop" class="hs-ring" cx="323" cy="170" rx="43" ry="41">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Gizzard -->
+        <g class="hotspot" id="hs-i-gizzard" tabindex="0" role="button"
+           aria-label="Click to identify: Gizzard (muscular grinding organ)"
+           onclick="identifyInternal('gizzard')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('gizzard')">
+          <ellipse id="ring-i-gizzard" class="hs-ring" cx="395" cy="170" rx="37" ry="39">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+        <!-- HOTSPOT: Intestine -->
+        <g class="hotspot" id="hs-i-intestine" tabindex="0" role="button"
+           aria-label="Click to identify: Intestine with typhlosole"
+           onclick="identifyInternal('intestine')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('intestine')">
+          <rect id="ring-i-intestine" class="hs-ring" x="424" y="143" width="292" height="54" rx="20">
+            <animate attributeName="stroke-dashoffset" values="0;16" dur="1.9s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- HOTSPOT: Dorsal blood vessel -->
+        <g class="hotspot" id="hs-i-dorsal" tabindex="0" role="button"
+           aria-label="Click to identify: Dorsal blood vessel and aortic arches"
+           onclick="identifyInternal('dorsal')"
+           onkeydown="if(event.key==='Enter'||event.key===' ')identifyInternal('dorsal')">
+          <rect id="ring-i-dorsal" class="hs-ring" x="143" y="148" width="574" height="22" rx="8">
+            <animate attributeName="stroke-dashoffset" values="0;22" dur="1.9s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+
+        <!-- ══ ANNOTATION LABELS (shown after identification) ══ -->
+        <g id="ann-i-pharynx" display="none">
+          <line class="ann-line" x1="165" y1="130" x2="165" y2="100"/>
+          <line class="ann-line" x1="165" y1="100" x2="80" y2="78"/>
+          <circle class="ann-dot" cx="165" cy="130" r="2.5"/>
+          <text class="ann-text" x="30" y="72" text-anchor="middle">Pharynx</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="30" y="83" text-anchor="middle">segs 1–6</text>
+        </g>
+        <g id="ann-i-esophagus" display="none">
+          <line class="ann-line" x1="222" y1="140" x2="222" y2="108"/>
+          <line class="ann-line" x1="222" y1="108" x2="140" y2="88"/>
+          <circle class="ann-dot" cx="222" cy="140" r="2.5"/>
+          <text class="ann-text" x="100" y="84">Esophagus</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="100" y="95">+ calciferous glands</text>
+        </g>
+        <g id="ann-i-seminal" display="none">
+          <line class="ann-line" x1="233" y1="88" x2="233" y2="62"/>
+          <line class="ann-line" x1="233" y1="62" x2="310" y2="48"/>
+          <circle class="ann-dot" cx="233" cy="88" r="2.5"/>
+          <text class="ann-text" x="314" y="52">Seminal vesicles</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="314" y="63">segs 9–12, sperm storage</text>
+        </g>
+        <g id="ann-i-crop" display="none">
+          <line class="ann-line" x1="323" y1="128" x2="323" y2="96"/>
+          <line class="ann-line" x1="323" y1="96" x2="410" y2="56"/>
+          <circle class="ann-dot" cx="323" cy="128" r="2.5"/>
+          <text class="ann-text" x="414" y="60">Crop</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="414" y="71">seg 15, food storage</text>
+        </g>
+        <g id="ann-i-gizzard" display="none">
+          <line class="ann-line" x1="395" y1="130" x2="395" y2="96"/>
+          <line class="ann-line" x1="395" y1="96" x2="480" y2="58"/>
+          <circle class="ann-dot" cx="395" cy="130" r="2.5"/>
+          <text class="ann-text" x="484" y="62">Gizzard</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="484" y="73">segs 17–18, grinding</text>
+        </g>
+        <g id="ann-i-intestine" display="none">
+          <line class="ann-line" x1="570" y1="148" x2="570" y2="108"/>
+          <line class="ann-line" x1="570" y1="108" x2="650" y2="72"/>
+          <circle class="ann-dot" cx="570" cy="148" r="2.5"/>
+          <text class="ann-text" x="654" y="76">Intestine</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="654" y="87">typhlosole visible</text>
+        </g>
+        <g id="ann-i-dorsal" display="none">
+          <line class="ann-line" x1="716" y1="156" x2="760" y2="130"/>
+          <line class="ann-line" x1="760" y1="130" x2="800" y2="120"/>
+          <circle class="ann-dot" cx="716" cy="156" r="2.5"/>
+          <text class="ann-text" x="750" y="112" text-anchor="middle">Dorsal vessel</text>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="750" y="123" text-anchor="middle">+ aortic arches</text>
+        </g>
+
+        <!-- Legend -->
+        <g>
+          <rect x="640" y="258" width="12" height="8" rx="2" fill="#cc2020"/>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="656" y="266">Blood vessel</text>
+          <rect x="640" y="272" width="12" height="8" rx="2" fill="#9050c0"/>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="656" y="280">Reproductive</text>
+          <rect x="640" y="286" width="12" height="8" rx="2" fill="#c88030"/>
+          <text style="font-family:'DM Sans',sans-serif;font-size:9px;fill:#6b6860;" x="656" y="294">Digestive</text>
+        </g>
+
+        <text style="font-family:'Source Serif 4',serif;font-size:10px;fill:#6b6860;font-style:italic;" x="430" y="322" text-anchor="middle">Lumbricus terrestris — internal anatomy, dorsal view, pinned specimen</text>
+      </svg>
+    </div>
+
+    <div class="info-panel" id="int-info" aria-live="polite">
+      <div class="info-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#1a6b3c" stroke-width="1.2"/><line x1="9" y1="8" x2="9" y2="13" stroke="#1a6b3c" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="5.5" r=".9" fill="#1a6b3c"/></svg>
+      </div>
+      <div class="info-text">
+        <h4>Click each organ to identify it</h4>
+        <p>Each dashed ring marks an interactive organ. Identification is logged with timestamp. Use the color legend to orient — red = circulatory, purple = reproductive, tan = digestive.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="obs-log">
+    <div class="obs-log-header">
+      <h3>Observation Log — Internal Organs</h3>
+      <span id="int-obs-count" style="font-size:.72rem;color:var(--dim);font-family:var(--mono);" aria-live="polite">0 entries</span>
+    </div>
+    <div class="obs-log-entries" id="int-obs-entries" role="log" aria-label="Internal organ observations" aria-live="polite">
+      <div class="obs-entry"><span class="obs-timestamp">--:--</span><span class="obs-text">Awaiting organ identification…</span></div>
+    </div>
+  </div>
+
+  <div class="section-nav-btn">
+    <button class="action-btn btn-secondary" onclick="goToSection(3)">← Back</button>
+    <button class="action-btn btn-primary" onclick="goToSection(5)" id="next-4" disabled>Next: Organ Labeling →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: ORGAN LABELING ═══ -->
+<section class="section-panel" id="section-5" aria-label="Organ Labeling">
+  <div class="section-intro">
+    <h2>Organ Labeling Assessment</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Drag each organ name onto the correct functional description without reference materials. Tests retention and higher-order application.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Match each internal organ to its correct anatomical function using visual-spatial and conceptual reasoning.</div>
+  </div>
+  <div class="label-task">
+    <h3>Drag-and-Drop Matching</h3>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:.9rem;">Drag each label to its matching description. Keyboard: Tab to a chip, Space to pick up; Tab to a zone, Space to drop.</p>
+    <div class="drag-bank" id="drag-bank" role="list" aria-label="Organ label bank">
+      <div class="drag-chip" draggable="true" data-organ="pharynx" id="chip-pharynx" tabindex="0" role="listitem">Pharynx</div>
+      <div class="drag-chip" draggable="true" data-organ="crop" id="chip-crop" tabindex="0" role="listitem">Crop</div>
+      <div class="drag-chip" draggable="true" data-organ="gizzard" id="chip-gizzard" tabindex="0" role="listitem">Gizzard</div>
+      <div class="drag-chip" draggable="true" data-organ="intestine" id="chip-intestine" tabindex="0" role="listitem">Intestine</div>
+      <div class="drag-chip" draggable="true" data-organ="dorsal" id="chip-dorsal" tabindex="0" role="listitem">Dorsal Blood Vessel</div>
+      <div class="drag-chip" draggable="true" data-organ="nephridia" id="chip-nephridia" tabindex="0" role="listitem">Nephridia</div>
+      <div class="drag-chip" draggable="true" data-organ="clitellum" id="chip-clitellum" tabindex="0" role="listitem">Clitellum</div>
+    </div>
+    <div class="drop-zones" id="drop-zones">
+      <div class="drop-zone" id="dz-pharynx" data-correct="pharynx" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function A drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function A</span>
+        <span style="font-size:.78rem;color:var(--muted);">Muscular pump in anterior end that draws food into the gut</span>
+      </div>
+      <div class="drop-zone" id="dz-crop" data-correct="crop" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function B drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function B</span>
+        <span style="font-size:.78rem;color:var(--muted);">Thin-walled sac that temporarily stores ingested material</span>
+      </div>
+      <div class="drop-zone" id="dz-gizzard" data-correct="gizzard" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function C drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function C</span>
+        <span style="font-size:.78rem;color:var(--muted);">Thick muscular organ that grinds soil and organic matter</span>
+      </div>
+      <div class="drop-zone" id="dz-intestine" data-correct="intestine" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function D drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function D</span>
+        <span style="font-size:.78rem;color:var(--muted);">Longest organ; principal site of enzymatic digestion and nutrient absorption</span>
+      </div>
+      <div class="drop-zone" id="dz-dorsal" data-correct="dorsal" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function E drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function E</span>
+        <span style="font-size:.78rem;color:var(--muted);">Pulsing red vessel on dorsal surface; pumps blood anteriorly</span>
+      </div>
+      <div class="drop-zone" id="dz-nephridia" data-correct="nephridia" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function F drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function F</span>
+        <span style="font-size:.78rem;color:var(--muted);">Paired coiled tubules per segment that remove metabolic wastes</span>
+      </div>
+      <div class="drop-zone" id="dz-clitellum" data-correct="clitellum" ondragover="dzOver(event)" ondrop="dzDrop(event,this)" ondragleave="dzLeave(this)" role="region" aria-label="Function G drop zone" aria-dropeffect="move" tabindex="0">
+        <span class="zone-label">Function G</span>
+        <span style="font-size:.78rem;color:var(--muted);">Glandular band secreting mucus cocoon during reproduction</span>
+      </div>
+    </div>
+    <div style="margin-top:.9rem;display:flex;gap:.65rem;flex-wrap:wrap;">
+      <button class="action-btn btn-amber" onclick="checkLabeling()" aria-label="Check labeling answers">Check Answers</button>
+      <button class="action-btn btn-secondary" onclick="resetLabeling()" aria-label="Reset all labels">Reset</button>
+    </div>
+    <div id="labeling-result" aria-live="assertive" style="margin-top:.65rem;font-size:.86rem;"></div>
+  </div>
+  <div class="section-nav-btn">
+    <button class="action-btn btn-secondary" onclick="goToSection(4)">← Back</button>
+    <button class="action-btn btn-primary" onclick="goToSection(6)" id="next-5" disabled>Next: Lab Report →</button>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6: LAB REPORT ═══ -->
+<section class="section-panel" id="section-6" aria-label="Lab Report">
+  <div class="section-intro">
+    <h2>Lab Report &amp; Documentation</h2>
+    <p style="color:var(--muted);font-size:.88rem;">Complete the short-answer responses. Your score, observations, and written responses are compiled into a downloadable HTML report for LMS submission.</p>
+    <div class="objective"><strong>Learning Objective:</strong> Synthesize lab observations into a formal scientific report demonstrating higher-order understanding of earthworm anatomy.</div>
+  </div>
+  <div class="report-section">
+    <h3>Performance Summary</h3>
+    <div class="report-grid">
+      <div class="report-stat"><div class="stat-val" id="final-score">—</div><div class="stat-label">Total Score / 100</div></div>
+      <div class="report-stat"><div class="stat-val" id="final-grade">—</div><div class="stat-label">Letter Grade</div></div>
+      <div class="report-stat"><div class="stat-val" id="final-time">—</div><div class="stat-label">Time Elapsed</div></div>
+      <div class="report-stat"><div class="stat-val" id="final-accuracy">—</div><div class="stat-label">First-Try Accuracy</div></div>
+    </div>
+    <table class="report-table" aria-label="Section scores">
+      <thead><tr><th>Section</th><th>Pts Earned</th><th>Max</th><th>Status</th></tr></thead>
+      <tbody id="score-table-body"></tbody>
+    </table>
+  </div>
+  <div class="report-section">
+    <h3>Short-Answer Responses</h3>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:.9rem;">Answer in complete sentences. Responses are saved in your downloadable report.</p>
+    <div style="margin-bottom:1.1rem;">
+      <label for="reflection-1" style="font-size:.86rem;color:var(--text);display:block;margin-bottom:.35rem;"><strong>1.</strong> Describe how the closed circulatory system of the earthworm is functionally adapted to its burrowing lifestyle. How does it differ from an open circulatory system?</label>
+      <textarea class="reflection-area" id="reflection-1" rows="4" aria-required="true" placeholder="Type your response here…"></textarea>
+    </div>
+    <div style="margin-bottom:1.1rem;">
+      <label for="reflection-2" style="font-size:.86rem;color:var(--text);display:block;margin-bottom:.35rem;"><strong>2.</strong> The digestive system includes both a crop and a gizzard. Explain why two specialized anterior chambers are advantageous for processing a soil-rich diet.</label>
+      <textarea class="reflection-area" id="reflection-2" rows="4" aria-required="true" placeholder="Type your response here…"></textarea>
+    </div>
+    <div style="margin-bottom:1.1rem;">
+      <label for="reflection-3" style="font-size:.86rem;color:var(--text);display:block;margin-bottom:.35rem;"><strong>3.</strong> Earthworms are simultaneous hermaphrodites yet still require a mating partner. Explain the biological advantages of this reproductive strategy, citing structures observed in the dissection.</label>
+      <textarea class="reflection-area" id="reflection-3" rows="4" aria-required="true" placeholder="Type your response here…"></textarea>
+    </div>
+    <div style="margin-bottom:.75rem;">
+      <label for="reflection-4" style="font-size:.86rem;color:var(--text);display:block;margin-bottom:.35rem;"><strong>4.</strong> If the dorsal incision had been too deep and punctured the intestine, what specific observable consequence would occur in the dissection pan? Explain the biological mechanism.</label>
+      <textarea class="reflection-area" id="reflection-4" rows="4" aria-required="true" placeholder="Type your response here…"></textarea>
+    </div>
+  </div>
+  <div class="report-section">
+    <h3>Observation Log (Auto-Generated)</h3>
+    <div id="final-obs-log" style="font-size:.8rem;color:var(--muted);line-height:1.9;max-height:180px;overflow-y:auto;">Loading…</div>
+  </div>
+  <div style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.25rem;">
+    <button class="action-btn btn-primary" onclick="downloadReport()" aria-label="Download lab report as HTML file">↓ Download Lab Report (.html)</button>
+    <button class="action-btn btn-secondary" onclick="calculateFinalScore()" aria-label="Recalculate score">Recalculate Score</button>
+  </div>
+  <p style="font-size:.76rem;color:var(--dim);margin-top:.65rem;">Report downloads as a self-contained HTML file — open in any browser, print to PDF, or upload to your LMS.</p>
+</section>
+
+</main>
+</div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay hidden" id="consequence-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <div class="modal-box modal-warn">
+    <div class="modal-icon" id="modal-icon" aria-hidden="true">⚠️</div>
+    <h3 id="modal-title">Incorrect Technique</h3>
+    <p id="modal-desc"></p>
+    <div class="modal-consequence" id="modal-consequence"></div>
+    <div class="modal-actions">
+      <button class="action-btn btn-secondary" onclick="closeModal()" id="modal-close-btn">Try Again</button>
+    </div>
+  </div>
+</div>
+
+<div id="sr-announcer" class="sr-only" aria-live="assertive"></div>
+
+<script>
+const state={currentSection:0,score:0,kcCorrect:0,kcDone:[],extFound:[],intFound:[],safetyDone:{ppe:false,specimen:false,anterior:false},dissectDone:{incision:false,direction:false,pins:false,flood:false},labelCorrect:0,labelDone:false,firstTryCorrect:0,firstTryTotal:0,observations:[],timerStart:Date.now(),selectedTool:null,focusedChip:null,keyboardPickup:false};
+
+const organDataExt={
+  prostomium:{title:'Prostomium',desc:'Fleshy lobe overhanging the mouth (segment 1). Contains photoreceptors and chemoreceptors for detecting light gradients and environmental chemicals. NOT a true metamere — does not contain a full set of organs.'},
+  clitellum:{title:'Clitellum (segments 32–37)',desc:'Swollen glandular saddle composed of secretory epithelial cells. Secretes a mucus cocoon that receives eggs and sperm during mating. Its presence indicates sexual maturity. Closer to the anterior end.'},
+  segments:{title:'Metameric Segments',desc:'Earthworms contain ~150 ring-like metameres (segments). Each segment is nearly identical, containing its own pair of nephridia, setae, muscles, and ganglia. True metamerism allows specialization and redundancy.'},
+  setae:{title:'Setae (Chaetae)',desc:'Four pairs of chitin bristles per segment inserted in setae sacs. Anchored by retractor muscles — setae alternate grip to enable peristaltic locomotion. Absent on the first segment and clitellum.'},
+  pores:{title:'Dorsal Pores',desc:'Tiny mid-dorsal openings between segments 8–9 onward. Release coelomic fluid to lubricate the body surface, reducing friction during burrowing and providing defense against pathogens and desiccation.'},
+  pygidium:{title:'Pygidium (Periproct)',desc:'The terminal posterior segment containing the anus. Unlike true segments, the pygidium does not proliferate new segments. Fecal casts (enriched organic matter) are expelled from the anus here.'},
+};
+
+const organDataInt={
+  pharynx:{title:'Pharynx (segs 1–6)',desc:'Thick muscular pump anterior to the esophagus. Pharyngeal muscles contract rhythmically to create suction, drawing organic matter and soil through the mouth. Highly vascularized — appears deep red.'},
+  esophagus:{title:'Esophagus + Calciferous Glands (segs 6–14)',desc:'Narrow muscular tube connecting pharynx to crop. Calciferous glands (visible as lateral bumps) secrete calcium carbonate — regulating blood Ca²⁺ levels and excreting CO₂ from metabolism.'},
+  seminal:{title:'Seminal Vesicles (segs 9–12)',desc:'White lobular paired sacs. Store mature spermatocytes prior to exchange during copulation. Earthworms are simultaneous hermaphrodites — each individual has both testes (producing sperm) and ovaries, but self-fertilization is prevented by temporal and spatial mechanisms.'},
+  crop:{title:'Crop (seg 15)',desc:'Thin-walled, highly distensible storage sac. Temporarily holds ingested organic material and soil. No enzymatic digestion occurs here — the crop is purely a holding chamber preceding mechanical grinding.'},
+  gizzard:{title:'Gizzard (segs 17–18)',desc:'Thick-walled, heavily muscled organ with internal ridges. Sand and grit swallowed with soil act as grinding media. Powerful circular and longitudinal muscles macerate organic matter into fine particles before enzymatic digestion.'},
+  intestine:{title:'Intestine (seg 19 → pygidium)',desc:'Longest organ — occupies most of the body. A dorsal longitudinal infolding called the typhlosole dramatically increases absorptive surface area (up to 40× in Lumbricus). Secretes amylase, protease, and lipase. Products absorbed across the thin intestinal wall into the blood.'},
+  dorsal:{title:'Dorsal Blood Vessel + Aortic Arches',desc:'The main longitudinal vessel running dorsally. Pumps blood anteriorly by peristaltic contractions. Five pairs of "aortic arches" (pseudohearts) in segs 7–11 connect it to the ventral vessel, maintaining closed circulation with pressure adequate for oxygen delivery to all segments.'},
+};
+
+function updateTimer(){const e=Math.floor((Date.now()-state.timerStart)/1e3);const m=String(Math.floor(e/60)).padStart(2,'0');const s=String(e%60).padStart(2,'0');document.getElementById('timer-display').textContent=`${m}:${s}`;}
+setInterval(updateTimer,1e3);
+function getTimerStr(){const e=Math.floor((Date.now()-state.timerStart)/1e3);return`${String(Math.floor(e/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;}
+
+function updateScore(pts){state.score=Math.max(0,Math.min(100,state.score+pts));document.getElementById('score-display').textContent=`Score: ${state.score} pts`;document.getElementById('progress-fill').style.width=`${state.score}%`;document.getElementById('progress-region').setAttribute('aria-valuenow',state.score);}
+
+function goToSection(n){document.querySelectorAll('.section-panel').forEach((p,i)=>p.classList.toggle('active',i===n));document.querySelectorAll('.nav-step').forEach((s,i)=>{s.classList.remove('active','done');if(i===n){s.classList.add('active');s.setAttribute('aria-current','step');}else if(i<n){s.classList.add('done');s.removeAttribute('aria-current');}else s.removeAttribute('aria-current');});state.currentSection=n;if(n===6)buildReport();const m=document.getElementById('main-content');m.setAttribute('tabindex','-1');m.focus();window.scrollTo({top:0,behavior:'smooth'});}
+
+function checkAnswer(btn,kcId,result,penalty){
+  const container=document.getElementById(kcId);
+  if(container.dataset.done)return;
+  container.querySelectorAll('.kc-option').forEach(b=>{b.disabled=true;b.setAttribute('aria-disabled','true');});
+  const fb=document.getElementById('fb-'+kcId);
+  state.firstTryTotal++;
+  const qnum=parseInt(kcId.split('-')[1])+1;
+  if(result==='correct'){btn.classList.add('correct');fb.textContent='Correct! +5 points. '+getCorrectFeedback(kcId);fb.className='kc-feedback show ok';state.kcCorrect++;state.firstTryCorrect++;updateScore(5);addObs(`Pre-lab Q${qnum} correct. +5 pts`,'obs-correct');}
+  else{btn.classList.add('wrong');fb.textContent='Incorrect: '+penalty;fb.className='kc-feedback show bad';updateScore(-3);addObs(`Pre-lab Q${qnum} incorrect. -3 pts`,'obs-wrong');}
+  container.dataset.done='true';state.kcDone.push(kcId);
+  if(state.kcDone.length>=4){document.getElementById('next-0').disabled=false;document.getElementById('kc-score').textContent=`${state.kcCorrect*5}/20`;}
+}
+
+function getCorrectFeedback(id){return{
+  'kc-0':'Annelida derives from Latin "anellus" (little ring) — referring to the ring-like segmentation.',
+  'kc-1':'Metameric segmentation allows regional specialization and provides redundancy for survival.',
+  'kc-2':'Despite hermaphroditism, cross-fertilization maintains genetic diversity via reciprocal sperm exchange.',
+  'kc-3':'Blood stays enclosed in vessels — enabling directional flow and higher delivery pressure than open systems.'
+}[id]||'';}
+
+const ppeSelected={gloves:false,goggles:false,apron:false};
+function selectPPE(item){if(ppeSelected[item])return;ppeSelected[item]=true;const el=document.getElementById('ppe-'+item);el.style.borderColor='var(--accent)';el.style.color='var(--accent)';el.style.background='var(--accent-lt)';el.setAttribute('aria-pressed','true');addObs(`PPE: ${item} selected.`);if(ppeSelected.gloves&&ppeSelected.goggles&&ppeSelected.apron){document.getElementById('ppe-status').textContent='All PPE confirmed — proceed to step 2.';document.getElementById('ppe-status').style.color='var(--accent)';updateScore(3);completeSafetyStep(0,1);}}
+
+function placeSpecimen(side){if(side==='dorsal'){addObs('Specimen placed dorsal-side up — correct orientation.','obs-correct');updateScore(3);completeSafetyStep(1,2);}else{showModal('⚠️','Incorrect Orientation','Placing the specimen ventral-side up makes the dorsal midline incision nearly impossible and greatly increases the risk of damaging the nerve cord.','Consequence: −2 pts. Flip the specimen and try again.');updateScore(-2);addObs('Specimen placed ventral-side up — incorrect. −2 pts','obs-wrong');}}
+
+function identifyAnterior(result){if(result==='correct'){addObs('Anterior end correctly identified via prostomium location.','obs-correct');updateScore(4);state.safetyDone.anterior=true;completeSafetyStep(2,-1);document.getElementById('next-1').disabled=false;}else{showModal('⚠️','Incorrect Identification','You selected the pygidium (posterior) as the anterior end. All incisions would then proceed in the wrong direction, destroying the reproductive organs first.','Consequence: −2 pts. Re-examine — the prostomium is the fleshy pointed anterior lobe.');updateScore(-2);addObs('Posterior end incorrectly identified as anterior. −2 pts','obs-wrong');}}
+
+function completeSafetyStep(curr,next){const ids=['sstep-0','sstep-1','sstep-2'];document.getElementById(ids[curr]).classList.remove('current');document.getElementById(ids[curr]).classList.add('done-step');const n=document.getElementById(ids[curr]).querySelector('.step-number');n.className='step-number done-num';n.textContent='✓';if(next>=0&&next<ids.length){document.getElementById(ids[next]).classList.add('current');document.getElementById(ids[next]).querySelector('.step-number').className='step-number current-num';}}
+
+function identifyExternal(struct){
+  if(state.extFound.includes(struct))return;
+  state.extFound.push(struct);
+  const data=organDataExt[struct];
+  document.getElementById('ext-info').innerHTML=`<div class="info-icon" style="background:var(--accent-lt);border-color:#b6ddc6;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#1a6b3c" stroke-width="1.2"/><line x1="9" y1="8" x2="9" y2="13" stroke="#1a6b3c" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="5.5" r=".9" fill="#1a6b3c"/></svg></div><div class="info-text"><h4>${data.title}</h4><p>${data.desc}</p></div>`;
+  const ring=document.getElementById('ring-'+struct);
+  if(ring){ring.setAttribute('stroke','#1a6b3c');ring.setAttribute('stroke-width','2');ring.querySelector('animate')?.remove();}
+  const ann=document.getElementById('ann-'+struct);
+  if(ann)ann.setAttribute('display','block');
+  updateScore(3);
+  addObs(`Structure identified: ${data.title}.`,'obs-correct');
+  const p=state.extFound.length;
+  document.getElementById('ext-progress-label').textContent=`${p}/6 identified`;
+  document.getElementById('ext-score').textContent=`${p*3}/18`;
+  if(p>=6)document.getElementById('next-2').disabled=false;
+  announceToSR(`${data.title} identified.`);
+}
+
+function identifyInternal(organ){
+  if(state.intFound.includes(organ))return;
+  state.intFound.push(organ);
+  const data=organDataInt[organ];
+  document.getElementById('int-info').innerHTML=`<div class="info-icon" style="background:var(--accent-lt);border-color:#b6ddc6;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#1a6b3c" stroke-width="1.2"/><line x1="9" y1="8" x2="9" y2="13" stroke="#1a6b3c" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="5.5" r=".9" fill="#1a6b3c"/></svg></div><div class="info-text"><h4>${data.title}</h4><p>${data.desc}</p></div>`;
+  const ring=document.getElementById('ring-i-'+organ);
+  if(ring){ring.setAttribute('stroke','#1a6b3c');ring.setAttribute('stroke-width','2');ring.querySelector('animate')?.remove();}
+  const ann=document.getElementById('ann-i-'+organ);
+  if(ann)ann.setAttribute('display','block');
+  updateScore(3);
+  addIntObs(`Organ identified: ${data.title}.`);
+  const p=state.intFound.length;
+  document.getElementById('int-progress-label').textContent=`${p}/7 identified`;
+  document.getElementById('int-score').textContent=`${p*3}/21`;
+  if(p>=7)document.getElementById('next-4').disabled=false;
+  announceToSR(`${data.title} identified.`);
+}
+
+function selectTool(tool){state.selectedTool=tool;['scissors','probe','pin','forceps'].forEach(t=>{const el=document.getElementById('tb-'+t);el.classList.toggle('selected',t===tool);el.setAttribute('aria-pressed',t===tool?'true':'false');});document.getElementById('dissect-status-label').textContent=`Tool selected: ${tool}`;}
+
+function dissectAction(step,choice){
+  const correctMap={incision:'scissors',direction:'dorsal-anterior',pins:'4-6',flood:'saline'};
+  if(choice!==correctMap[step]){
+    const msgs={
+      'incision-forceps':'Forceps grip and tear tissue rather than cut cleanly. Using forceps to make the initial incision would crush the body wall and destroy the organs below.',
+      'incision-pin':'Pins are anchoring tools, not cutting instruments. Attempting to incise with a pin tears tissue and destroys specimen integrity.',
+      'direction-ventral':'A ventral-directed cut immediately severs the ventral nerve cord — the earthworm\'s main neural highway — making nervous system observation impossible.',
+      'direction-lateral':'A lateral cut unevenly severs muscle layers and is likely to puncture the coelom, spilling coelomic fluid and contaminating organ visibility.',
+      'pins-1':'One pin per side cannot hold the body wall open. The flap springs back closed within seconds, trapping and compressing the internal organs.',
+      'pins-12':'Excessive pins cause mechanical tissue tearing and distort organ positions, making anatomical identification unreliable.',
+      'flood-water':'Tap water is hypotonic relative to coelomic fluid. Osmosis causes rapid cellular swelling and lysis, destroying tissue architecture within minutes.',
+      'flood-alcohol':'Ethanol is a protein denaturant and tissue fixative. Adding it post-dissection hardens and opacifies all organs, making identification impossible.',
+    };
+    showModal('⚠️','Incorrect Technique',msgs[`${step}-${choice}`]||'This technique is incorrect.',`Consequence: −3 pts deducted.`);
+    updateScore(-3);addObs(`Dissection step "${step}": incorrect choice. −3 pts`,'obs-wrong');return;
+  }
+  state.dissectDone[step]=true;updateScore(5);
+  addObs(`Dissection step "${step}" completed correctly. +5 pts`,'obs-correct');
+  if(step==='incision')animateIncision();
+  if(step==='direction')animateExtend();
+  if(step==='pins')animatePins();
+  if(step==='flood')animateFlood();
+  const dids=['dstep-0','dstep-1','dstep-2','dstep-3'];
+  const idx=['incision','direction','pins','flood'].indexOf(step);
+  document.getElementById(dids[idx]).classList.remove('current');
+  document.getElementById(dids[idx]).classList.add('done-step');
+  const dn=document.getElementById(dids[idx]).querySelector('.step-number');
+  dn.className='step-number done-num';dn.textContent='✓';
+  if(idx+1<dids.length){document.getElementById(dids[idx+1]).classList.add('current');document.getElementById(dids[idx+1]).querySelector('.step-number').className='step-number current-num';}
+  const done=Object.values(state.dissectDone).filter(Boolean).length;
+  document.getElementById('proc-score').textContent=`${done*5}/20`;
+  if(Object.values(state.dissectDone).every(Boolean))document.getElementById('next-3').disabled=false;
+}
+
+function animateIncision(){document.getElementById('incision-group').innerHTML=`<line x1="160" y1="90" x2="440" y2="90" stroke="#cc2222" stroke-width="2" stroke-dasharray="5,3" opacity=".85"/>`;}
+function animateExtend(){document.getElementById('incision-group').innerHTML=`<line x1="80" y1="90" x2="720" y2="90" stroke="#cc2222" stroke-width="2.5" opacity=".9"/><text x="430" y="82" text-anchor="middle" font-size="9" fill="#991818" font-family="'DM Sans',sans-serif">Dorsal midline incision complete</text>`;}
+function animatePins(){const g=document.getElementById('pin-group');const xs=[180,245,315,385,455,525,595,660];xs.forEach(x=>{g.innerHTML+=`<circle cx="${x}" cy="52" r="5" fill="#1355a0" stroke="#0c3a70" stroke-width=".5"/><circle cx="${x}" cy="168" r="5" fill="#1355a0" stroke="#0c3a70" stroke-width=".5"/>`;});document.getElementById('flap-group').innerHTML=`<path d="M78 90 Q 78 56 160 50 L 720 50 Q 800 56 800 90" fill="none" stroke="#6b4020" stroke-width="1.5" opacity=".5"/><path d="M78 90 Q 78 132 160 140 L 720 140 Q 800 132 800 90" fill="none" stroke="#6b4020" stroke-width="1.5" opacity=".5"/>`;}
+function animateFlood(){document.getElementById('flap-group').innerHTML+='<rect x="82" y="58" width="636" height="78" rx="4" fill="#1355a0" opacity=".12"/><text x="430" y="108" text-anchor="middle" font-size="9" fill="#1355a0" font-family="\'DM Sans\',sans-serif">0.9% NaCl saline added — coelom flooded</text>';}
+
+function addObs(text,cls){
+  const c=document.getElementById('obs-entries');if(!c)return;
+  const e=document.createElement('div');e.className='obs-entry';
+  e.innerHTML=`<span class="obs-timestamp">${getTimerStr()}</span><span class="obs-text ${cls||''}">${text}</span>`;
+  c.appendChild(e);c.scrollTop=c.scrollHeight;
+  document.getElementById('obs-count').textContent=c.querySelectorAll('.obs-entry').length+' entries';
+  state.observations.push({time:getTimerStr(),text,type:cls||'info'});
+}
+function addIntObs(text){
+  const c=document.getElementById('int-obs-entries');if(!c)return;
+  const e=document.createElement('div');e.className='obs-entry';
+  e.innerHTML=`<span class="obs-timestamp">${getTimerStr()}</span><span class="obs-text obs-correct">${text}</span>`;
+  c.appendChild(e);c.scrollTop=c.scrollHeight;
+  document.getElementById('int-obs-count').textContent=c.querySelectorAll('.obs-entry').length+' entries';
+  state.observations.push({time:getTimerStr(),text,type:'obs-correct'});
+}
+
+/* Drag and drop */
+let dragging=null;
+document.querySelectorAll('.drag-chip').forEach(chip=>{
+  chip.addEventListener('dragstart',e=>{dragging=chip;e.dataTransfer.setData('text/plain',chip.dataset.organ);setTimeout(()=>chip.style.opacity='.35',0);});
+  chip.addEventListener('dragend',()=>{chip.style.opacity='';dragging=null;});
+  chip.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();
+      if(!state.keyboardPickup){state.keyboardPickup=true;state.focusedChip=chip;chip.style.outline='2px solid var(--accent)';announceToSR('Picked up '+chip.textContent+'. Tab to a drop zone and press Space.');}
+      else{state.keyboardPickup=false;if(state.focusedChip){state.focusedChip.style.outline='';state.focusedChip=null;}}}});
+});
+document.querySelectorAll('.drop-zone').forEach(zone=>{
+  zone.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&state.keyboardPickup&&state.focusedChip){e.preventDefault();const chip=state.focusedChip;state.keyboardPickup=false;chip.style.outline='';state.focusedChip=null;dropOnZone(chip,zone);}});
+});
+function dzOver(e){e.preventDefault();e.currentTarget.classList.add('drag-over');}
+function dzLeave(el){el.classList.remove('drag-over');}
+function dzDrop(e,zone){e.preventDefault();zone.classList.remove('drag-over');const organ=e.dataTransfer.getData('text/plain');const chip=document.querySelector(`.drag-chip[data-organ="${organ}"]`);if(chip)dropOnZone(chip,zone);}
+function dropOnZone(chip,zone){
+  const old=zone.querySelector('.placed-chip');
+  if(old){const oc=document.querySelector(`.drag-chip[data-organ="${old.dataset.organ}"]`);if(oc)oc.classList.remove('placed');old.remove();}
+  const p=document.createElement('span');p.className='placed-chip';p.textContent=chip.textContent;p.dataset.organ=chip.dataset.organ;
+  zone.appendChild(p);chip.classList.add('placed');
+}
+function checkLabeling(){
+  let correct=0,wrong=0;
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const p=zone.querySelector('.placed-chip');if(!p)return;
+    if(p.dataset.organ===zone.dataset.correct){zone.classList.add('correct');zone.classList.remove('wrong');correct++;}
+    else{zone.classList.add('wrong');zone.classList.remove('correct');wrong++;}
+  });
+  state.labelCorrect=correct;
+  const net=correct*4-wrong*2;updateScore(net);
+  document.getElementById('label-score').textContent=`${Math.min(correct*4,28)}/28`;
+  const r=document.getElementById('labeling-result');
+  if(correct>=6){r.innerHTML=`<span style="color:var(--accent);">Excellent! ${correct}/7 correct. Proceeding to Lab Report.</span>`;state.labelDone=true;document.getElementById('next-5').disabled=false;}
+  else if(correct>=4){r.innerHTML=`<span style="color:var(--accent3);">${correct}/7 correct, ${wrong} wrong. Review the glossary and retry.</span>`;state.labelDone=true;document.getElementById('next-5').disabled=false;}
+  else{r.innerHTML=`<span style="color:var(--danger);">Only ${correct}/7 correct. Review organ functions and try again.</span>`;}
+}
+function resetLabeling(){document.querySelectorAll('.drop-zone').forEach(z=>{z.querySelectorAll('.placed-chip').forEach(c=>c.remove());z.classList.remove('correct','wrong');});document.querySelectorAll('.drag-chip').forEach(c=>{c.classList.remove('placed');c.style.opacity='';});document.getElementById('labeling-result').innerHTML='';}
+
+/* Modal */
+function showModal(icon,title,desc,consequence){document.getElementById('modal-icon').textContent=icon;document.getElementById('modal-title').textContent=title;document.getElementById('modal-desc').textContent=desc;document.getElementById('modal-consequence').textContent=consequence;document.getElementById('consequence-modal').classList.remove('hidden');document.getElementById('modal-close-btn').focus();}
+function closeModal(){document.getElementById('consequence-modal').classList.add('hidden');}
+document.getElementById('consequence-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* Report */
+function buildReport(){calculateFinalScore();document.getElementById('final-obs-log').innerHTML=state.observations.map(o=>`<div style="padding:2px 0;border-bottom:1px solid var(--border);"><span style="font-family:var(--mono);color:var(--dim);margin-right:.5rem;">[${o.time}]</span><span style="${o.type==='obs-correct'?'color:var(--accent)':o.type==='obs-wrong'?'color:var(--danger)':''}">${o.text}</span></div>`).join('')||'<div>No observations recorded.</div>';}
+
+function calculateFinalScore(){
+  const elapsed=Math.floor((Date.now()-state.timerStart)/1e3);
+  const m=String(Math.floor(elapsed/60)).padStart(2,'0');const s=String(elapsed%60).padStart(2,'0');
+  document.getElementById('final-score').textContent=state.score;
+  document.getElementById('final-time').textContent=`${m}:${s}`;
+  const pct=state.firstTryTotal>0?Math.round((state.firstTryCorrect/state.firstTryTotal)*100):0;
+  document.getElementById('final-accuracy').textContent=`${pct}%`;
+  let g='F';if(state.score>=93)g='A';else if(state.score>=90)g='A−';else if(state.score>=87)g='B+';else if(state.score>=83)g='B';else if(state.score>=80)g='B−';else if(state.score>=77)g='C+';else if(state.score>=73)g='C';else if(state.score>=70)g='C−';else if(state.score>=60)g='D';
+  document.getElementById('final-grade').textContent=g;
+  const rows=[
+    ['Pre-Lab Knowledge',`${state.kcCorrect*5}`,'20',state.kcCorrect>=4?'correct':state.kcCorrect>=2?'partial':'wrong'],
+    ['External Anatomy',`${state.extFound.length*3}`,'18',state.extFound.length>=6?'correct':'partial'],
+    ['Dissection Procedure',`${Object.values(state.dissectDone).filter(Boolean).length*5}`,'20',Object.values(state.dissectDone).every(Boolean)?'correct':'partial'],
+    ['Internal Anatomy',`${state.intFound.length*3}`,'21',state.intFound.length>=7?'correct':'partial'],
+    ['Organ Labeling',`${state.labelCorrect*4}`,'28',state.labelCorrect>=6?'correct':state.labelCorrect>=4?'partial':'wrong'],
+  ];
+  document.getElementById('score-table-body').innerHTML=rows.map(([s,e,mx,st])=>`<tr><td>${s}</td><td style="font-family:var(--mono)">${e}</td><td style="font-family:var(--mono);color:var(--dim)">${mx}</td><td><span class="status-badge status-${st}">${st==='correct'?'Complete':st==='partial'?'Partial':'Incomplete'}</span></td></tr>`).join('');
+  document.getElementById('report-score')&&(document.getElementById('report-score').textContent=`${state.score}/100`);
+}
+
+function downloadReport(){
+  const r1=document.getElementById('reflection-1').value||'[No response]';
+  const r2=document.getElementById('reflection-2').value||'[No response]';
+  const r3=document.getElementById('reflection-3').value||'[No response]';
+  const r4=document.getElementById('reflection-4').value||'[No response]';
+  const elapsed=Math.floor((Date.now()-state.timerStart)/1e3);
+  const m=String(Math.floor(elapsed/60)).padStart(2,'0');const s=String(elapsed%60).padStart(2,'0');
+  const now=new Date().toLocaleString();
+  let grade=document.getElementById('final-grade').textContent;
+  const obsHTML=state.observations.map(o=>`<tr><td style="font-family:monospace;color:#888">[${o.time}]</td><td style="color:${o.type==='obs-correct'?'#1a5c30':o.type==='obs-wrong'?'#8b1c1c':'#333'}">${o.text}</td></tr>`).join('');
+  const labelRows=['pharynx','crop','gizzard','intestine','dorsal','nephridia','clitellum'].map(org=>{
+    const zone=document.getElementById('dz-'+org);const placed=zone?.querySelector('.placed-chip');
+    const labels={pharynx:'Pharynx',crop:'Crop',gizzard:'Gizzard',intestine:'Intestine',dorsal:'Dorsal Blood Vessel',nephridia:'Nephridia',clitellum:'Clitellum'};
+    const descs={pharynx:'Muscular pump in anterior end',crop:'Food storage sac',gizzard:'Muscular grinding organ',intestine:'Primary digestion & absorption',dorsal:'Pulsing dorsal blood vessel',nephridia:'Excretory tubules per segment',clitellum:'Reproductive glandular band'};
+    const isOk=placed&&placed.dataset.organ===org;
+    return`<tr><td>${descs[org]}</td><td>${placed?placed.textContent:'(blank)'}</td><td>${labels[org]}</td><td style="color:${isOk?'#1a5c30':'#8b1c1c'}">${isOk?'✓ Correct':'✗ Incorrect'}</td></tr>`;
+  }).join('');
+
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Earthworm Dissection Lab Report</title><style>body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 2rem;color:#111;line-height:1.7;}h1{font-size:1.5rem;border-bottom:2px solid #1a6b3c;padding-bottom:.5rem;color:#1a3a25;}h2{font-size:1.1rem;margin-top:1.75rem;color:#1355a0;border-left:3px solid #1355a0;padding-left:.75rem;}.meta{background:#f7f6f2;border:1px solid #d0cec8;border-radius:8px;padding:1rem 1.25rem;margin:1rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.88rem;}.score-box{font-size:3rem;font-weight:bold;text-align:center;padding:1.5rem;background:#f0faf4;border:2px solid #1a6b3c;border-radius:12px;color:#1a6b3c;margin:1rem 0;}.grade{font-size:1.1rem;color:#555;}table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.65rem 0;}th{text-align:left;padding:5px 9px;background:#f0f0e8;border-bottom:2px solid #ccc;}td{padding:4px 9px;border-bottom:1px solid #eee;vertical-align:top;}.response{background:#f9f9f6;border:1px solid #ddd;border-radius:6px;padding:.8rem 1rem;font-size:.88rem;white-space:pre-wrap;margin:.4rem 0 1.1rem;}footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #ccc;font-size:.78rem;color:#999;text-align:center;}@media print{body{margin:0;}}</style></head><body>
+<h1>Earthworm Dissection Lab Report</h1>
+<p style="color:#555;font-size:.88rem;">General Biology 2 — Lab Module 7: Invertebrate Dissection (<em>Lumbricus terrestris</em>)</p>
+<div class="meta"><div><strong>Date:</strong> ${now}</div><div><strong>Time:</strong> ${m}:${s}</div><div><strong>Score:</strong> ${state.score} / 100</div><div><strong>Grade:</strong> ${grade}</div><div><strong>First-Try Accuracy:</strong> ${state.firstTryTotal>0?Math.round(state.firstTryCorrect/state.firstTryTotal*100):0}%</div><div><strong>Organs Identified:</strong> ${state.extFound.length}/6 ext, ${state.intFound.length}/7 int</div></div>
+<div class="score-box">${state.score}<span style="font-size:1.4rem">/100</span><div class="grade">${grade}</div></div>
+<h2>Section Scores</h2><table><thead><tr><th>Section</th><th>Earned</th><th>Max</th></tr></thead><tbody><tr><td>Pre-Lab Knowledge</td><td>${state.kcCorrect*5}</td><td>20</td></tr><tr><td>External Anatomy</td><td>${state.extFound.length*3}</td><td>18</td></tr><tr><td>Dissection Procedure</td><td>${Object.values(state.dissectDone).filter(Boolean).length*5}</td><td>20</td></tr><tr><td>Internal Anatomy</td><td>${state.intFound.length*3}</td><td>21</td></tr><tr><td>Organ Labeling</td><td>${state.labelCorrect*4}</td><td>28</td></tr></tbody></table>
+<h2>Organ Labeling Results</h2><table><thead><tr><th>Description</th><th>Your Answer</th><th>Correct</th><th>Result</th></tr></thead><tbody>${labelRows}</tbody></table>
+<h2>Short-Answer Responses</h2>
+<p><strong>Q1:</strong> Closed circulatory system adaptation and comparison to open systems.</p><div class="response">${r1}</div>
+<p><strong>Q2:</strong> Advantages of a two-chamber anterior digestive system (crop + gizzard).</p><div class="response">${r2}</div>
+<p><strong>Q3:</strong> Biological advantages of simultaneous hermaphroditism with cross-fertilization.</p><div class="response">${r3}</div>
+<p><strong>Q4:</strong> Consequences of intestinal puncture during dissection.</p><div class="response">${r4}</div>
+<h2>Observation Log</h2><table><thead><tr><th>Time</th><th>Observation</th></tr></thead><tbody>${obsHTML||'<tr><td colspan="2">None recorded</td></tr>'}</tbody></table>
+<footer>Generated by Virtual Invertebrate Dissection Lab — General Biology 2<br>ADA Section 508 Compliant Interactive Lab<br>Submitted: ${now}</footer>
+</body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`EarthwormLab_${new Date().toISOString().slice(0,10)}.html`;a.click();URL.revokeObjectURL(url);
+  announceToSR('Lab report downloaded successfully.');
+}
+
+function announceToSR(msg){let l=document.getElementById('sr-announcer');l.textContent='';setTimeout(()=>l.textContent=msg,100);}
+</script>
+</body>
+</html>
